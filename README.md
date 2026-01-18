@@ -288,7 +288,7 @@ For example, if the model predicts "dog," Grad-CAM might show high intensity aro
 
 #### Create Gradio App on Hugging Face (Free Tire)
 
-Note: on free tire, model will stop after a while; when we visit we have to trigger the build again, take some times, then we can use the model<br>
+Note: on HuggingFace free tire space, model will stop/sleep after a while; when we visit the space, we have to click restart button to trigger the build again, this will take some times, then we can use the model<br>
 [Link: https://huggingface.co/spaces/yxar/cifar10-classifier](https://huggingface.co/spaces/yxar/cifar10-classifier)
 
 ![image.png](./z0301/demo_files/e5759249-7099-469b-8dd0-5bd6c99e3c27.png)
