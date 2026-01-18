@@ -268,10 +268,6 @@ The idea is to use ResNet18 which is used for input image size `224x224` with `1
 
     Evaluate Validation Set with best-model
     Eval Loss: 0.1626 	Acc%: 95.5%
-[Link: https://huggingface.co/spaces/yxar/cifar10-classifier](https://huggingface.co/spaces/yxar/cifar10-classifier)
-
-![image.png](./z0301/demo_files/e5759249-7099-469b-8dd0-5bd6c99e3c27.png)
-
 
     Evaluate TEST Set with best-model
     Eval Loss: 0.1828 	Acc%: 95.0%
