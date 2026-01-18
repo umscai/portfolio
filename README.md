@@ -1,36 +1,303 @@
-# Master of Science in Artificial Intelligence: Project-Portfolio (In Progtess)
+# M.Sc. in AI: Project-Portfolio (In Progtess)
 
 ## Table of Contents
 * [Generative AI](#generative-ai)
-  - [GRPO](#grpo)
-  - [RAG](#rag)
-  - [Multimodal](#multimodal)
+  - [Teaching an LLM to Count (GRPO)](#teaching-an-llm-to-count-grpo)
+  - [NASA Mission Intelligence: Developing a RAG-Based Chat System](#nasa-mission-intelligence-developing-a-rag-based-chat-system)
+  - [OmniTrainer: Multimodal Customer Service Trainer](#omnitrainer-multimodal-customer-service-trainer)
 * [AI Programming with Python](#ai-programming-with-python)
   - [CNN Image Classifiers Comparison](#cnn-image-classifiers-comparison)
   - [Deep Learning-Based Botanical Classification via Transfer Learning](#deep-learning-based-botanical-classification-via-transfer-learning)
 * [ML with Pytorch](#ml-with-pytorch)
+  - [Finding Donors Project (Supervised)](#finding-donors-project-supervised)
+  - [Create Your Own Image Classifier (Deep Learning)](#create-your-own-image-classifier-deep-learning)
+  - [Identify Customer Segments (Unsupervised)](#identify-customer-segments-unsupervised)
 
 ## Generative AI
-Steps to install go here...
-### GRPO
-gpro
-#### Project GRPO Diagram<br>
-unsloth  and vLLM used in
+__Course Skills__:<br>
+- __Generative AI Fundamentals__:Prompt Engineering for Classification | Foundation Model Concepts | Model Adaptation | Generative AI Fluency |
+Generative AI Evaluation Implementation | Ethical AI Awareness | Generative AI Evaluation | Applying Generative AI to
+Use Cases | Text generation | Basic PyTorch | Prompt Engineering | Generative AI Awareness | Neural network basics
+| Deep learning | Reinforcement Fine-Tuning using GRPO | Foundation Models<br>
+- __Large Language Models (LLMs) and Retrieval Augmented Generation (RAG)__: Large Language Models | LLM Analysis and Capabilities | Retrieval-Augmented Generation | Prompt Engineering<br>
+- __Multimodal AI Applications__: Image pre-processing | Word embeddings | Ethical AI | AI Audio and Speech Analysis | Diffusion Models | Yolo algorithm
+| Model evaluation | Text generation | Computer vision fluency | Image classification | Large Language Models |
+Image generation | Image segmentation | Computer Vision Transformers | Gemini API | Tokenization | Multimodal AI
+Implementation<br>
+
+### Teaching an LLM to Count (GRPO)
+The objective of this project is to augment a pre-trained **Large Language Model (LLM)** with a specialized cognitive skill: precise character-level frequency analysis (letter counting). Standard LLMs often struggle with this due to sub-word tokenization, which obscures individual characters. We will move beyond zero-shot or few-shot prompting to implement a robust, automated fine-tuning pipeline.
+#### Project GRPO Diagram
+using unsloth  and vLLM
 ![png](./z0101/demo_files/demo_3_0.png)<br>
-#### training progress
+#### Training Progress
 The following gragh shows the training progress for 200 steps where reward increasing and it's variance decreasing, which shows the successful tuning!<br>
-![png](./z0101/demo_files/demo_5_0.png)
-### RAG
-rag
-### Multimodal
-multimodal
+![png](./z0101/demo_files/demo_5_0.png)<br>
+### NASA Mission Intelligence: Developing a RAG-Based Chat System
+__Project Outline:__
+1. **Data Ingestion:** Selected text files are partitioned into overlapping chunks, converted into embedding vectors using OpenAI’s embedding models, and stored in a local **ChromaDB** vector database.
+2. **Retrieval:** User queries are converted into embeddings to retrieve the  most similar context vectors from ChromaDB.
+3. **Augmentation & Generation:** Conversation history is managed through summarization, truncation, or sliding windows. This history—combined with the retrieved context, user query, and a curated system prompt—is fed into an OpenAI LLM to generate a response.
+4. **Evaluation & Optimization:** The pipeline is tested and evaluated using the **RAGAS** (RAG Assessment) framework. Using a dataset of prepared questions and reference answers, the system is tuned by adjusting parameters such as chunk size, overlap, model selection, and temperature.
+5. **User Interface:** A **Streamlit** GUI has been developed to handle user queries, display responses, and provide real-time feedback on "reference-free" evaluation metrics.<br>
+#### Project RAG Diagram
+![png](./z0102/demo_files/demo_3_0.png)<br>
+### OmniTrainer: Multimodal Customer Service Trainer
+In the context of multimodal Large Language Models (LLMs) and customer service, **OmniTrainer** refers to a framework or platform designed to train "omni-modal" AI agents. These agents are trained to process and respond to multiple forms of data—text, voice, images, and video—simultaneously, rather than in silos.<br>
+While the term is sometimes used for physical rehabilitation equipment, in the AI space, it represents the shift toward **holistic, cross-modal training** for support agents.
+
+### Core Components of OmniTrainer
+An OmniTrainer system typically utilizes three key modules to build a customer service expert:
+1. **Input Fusion (The "Senses"):** Instead of just reading a chat transcript, the model is trained on a variety of data types. This includes product manuals (text), troubleshooting videos (video/audio), and circuit diagrams (images).
+2. **Omni-modal Reasoning:** The model doesn't just convert audio to text to understand it; it learns to "reason" across modalities. For example, it can listen to the *tone* of a customer's voice while looking at a *screenshot* of an error they sent to determine the urgency of the issue.
+3. **Cross-Modal Generation:** The trainer teaches the AI to respond in the most helpful format. If a customer asks, "How do I fix this part?" the agent might respond with a text explanation accompanied by a generated image or a specific clip from a training video.
+<br>
+![png](./z0103/demo_files/demo_3_0.png)<br>
+
+#### Front-End: Gradio
+![png](./z0103/demo_files/demo_5_0.png)<br>
+
+#### Back-End: FastAPI REST API
+![png](./z0103/demo_files/demo_7_0.png)<br>
+![png](./z0103/demo_files/demo_8_0.png)<br>
+
+#### Universal Instrumentation & AI Evaluation: The OTel-Phoenix Stack
+- __OpenTelemetry__ (The Trace Provider): Standardizes data collection by capturing high-fidelity Spans and Traces across your Python services. It abstracts the transport layer, ensuring all LLM inputs, outputs, and intermediate tool calls are recorded in a vendor-neutral format.
+- __Arize Phoenix__ (The Backend & Evaluator): Serves as the localized OpenInference repository for storage and visualization. It applies automated heuristic and LLM-based evaluations to the incoming trace data to identify latency bottlenecks, retrieval failures, and grounding errors.<br>
+![png](./z0103/demo_files/demo_10_0.png)<br>
+
+#### Analytics
+![png](./z0103/demo_files/demo_12_0.png)<br>
 
 ## AI Programming with Python
-Instructions for use go here...
+__Course Skills__:<br>
+- __Beginner Python PCEP™ Certification Prep:__ Python functions | Python methods | Text processing in Python | Functional Python | Boolean expressions | Python
+operators | Basic Python | List comprehension | Python syntax | Python data types | Jupyter notebooks | Python best
+practices | Python variables | Control flow in Python | Python Certified Entry-Level Programmer | Python string methods
+| Python exception handling | Built-in Python functions | Python function definition | Python data structures | Python
+collections<br>
+- __Numpy, Pandas, Matplotlib:__ Python package management | Pandas | Pip | Jupyter notebooks | Anaconda | matplotlib | NumPy | Python packaging<br>
+- __Neural Networks - AI Programming with Python:__ Logistic regression | Deep learning framework proficiency | Classification models | Feedforward neural networks | Deep
+learning | Transfer learning | Training neural networks | Neural network basics | Basic PyTorch | Gradient descent |
+Perceptron | Neural network mechanics | Backpropagation | PyTorch<br>
+- __Programming Transformers with PyTorch:__ Generative AI Awareness | Text generation | Attention mechanisms | GPT | Hugging Face | Transformer neural networks
+| Foundation Model Concepts | Word embeddings | PyTorch | Natural language processing | NLP transformers<br>
 ### CNN Image Classifiers Comparison
-vgg
+Basic skill to use inference function to classify images (dog breeds) with different architecture (VGG16, ResNet18, and AlexNet)<br>
+Sample elapsed time for classification of 40 images:
+- VGG16:  17 sec
+- ResNet18: 5 sec
+- AlexNet: 2 sec
+<br>
+![png](./z0201/demo_files/demo_3_0.png)<br>
+
 ### Deep Learning-Based Botanical Classification via Transfer Learning
-ddd
+**Technical Summary:** This project implements an automated image classifier designed to categorize `102` distinct flower species. Utilizing a transfer learning methodology, the system leverages a pre-trained deep convolutional neural network (CNN) within the __PyTorch__ framework. By freezing the feature extraction layers and fine-tuning the fully connected classifier head, the model efficiently adapts high-level visual features to the specific nuances of botanical taxonomy, ensuring high accuracy with optimized computational overhead.
+
+#### Command Line Training Script
+```console
+(zpyenv3) max@m221:z0202$ python train.py -h
+usage: train.py [-h] [--data_dir DATA_DIR] [--out_dir OUT_DIR] [--learning_rate LEARNING_RATE] [--dropout DROPOUT] [--num_epochs NUM_EPOCHS] [--momentum_beta1 MOMENTUM_BETA1] [--no_decoupled_decay] [--model_name {efficientnet_b0,vgg16,resnet18}]
+                [--hidden_units HIDDEN_UNITS [HIDDEN_UNITS ...]] [--gpu]
+
+Train a deep learning model on a flowers dataset.
+
+options:
+  -h, --help            show this help message and exit
+  --data_dir DATA_DIR   Dataset directory
+  --out_dir OUT_DIR, --save_dir OUT_DIR
+                        Output directory for checkpoints and logs
+  --learning_rate LEARNING_RATE
+                        Learning rate for optimizer
+  --dropout DROPOUT     Dropout rate for the model's classification head
+  --num_epochs NUM_EPOCHS
+                        Number of training epochs
+  --momentum_beta1 MOMENTUM_BETA1
+                        Momentum for SGD (not used here) or Beta1 for Adam
+  --no_decoupled_decay  Disable AdamW (decoupled weight decay)
+  --model_name {efficientnet_b0,vgg16,resnet18}, --arch {efficientnet_b0,vgg16,resnet18}
+                        Architecture to use
+  --hidden_units HIDDEN_UNITS [HIDDEN_UNITS ...]
+                        List of hidden units (e.g., --hidden_units 512 256)
+  --gpu                 Use GPU for inference if available
+(zpyenv3) max@m221:z0202$
+
+```
+
+#### Command Line Prediction Script
+```console
+(zpyenv3) max@m221:z0202$ python predict.py -h
+usage: predict.py [-h] [--top_k TOP_K] [--category_names CATEGORY_NAMES] [--gpu] input checkpoint
+
+Predict image class using a trained checkpoint.
+
+positional arguments:
+  input                 Path to the input image
+  checkpoint            Path to the model checkpoint
+
+options:
+  -h, --help            show this help message and exit
+  --top_k TOP_K         Return the top K most likely classes
+  --category_names CATEGORY_NAMES
+                        Path to JSON file mapping categories to real names
+  --gpu                 Use GPU for inference if available
+(zpyenv3) max@m221:z0202$
+
+```
+
+#### Sample Prediction Call
+```console
+(zpyenv3) max@m221:z0202$ python predict.py  ./flowers/test/53/image_03652.jpg ./out0/checkpoint_efficientnet_b0.pth --category_names cat_to_name.json --gpu --top_k 5
+Using device: cuda
+Loading a Model from Checkpoint data
+Loading Model with best weight for inference
+
+Results for ./flowers/test/53/image_03652.jpg:
+01- 85.48981%: class-053: Primula
+02- 06.58298%: class-046: Wallflower
+03- 01.37029%: class-026: Corn Poppy
+04- 01.32544%: class-096: Camellia
+05- 01.27690%: class-070: Tree Poppy
+(zpyenv3) max@m221:z0202$
+
+```
+
+#### Sample Training Run and Results
+
+```console
+(zpyenv3) max@m221:z0202$ python train.py --model_name efficientnet_b0 --num_epochs 20 --hidden_units 640 256 --gpu
+Data directory validation passed for : flowers folder structure.
+train: 6552  (80.0%)
+valid: 818   (10.0%)
+test : 819   (10.0%)
+Adding custom classification head to pre-trained model-efficientnet_b0 for fine-tuning/training
+-------------------------------
+
+Starting training on device: cuda
+{'epoch': '0001', 'train_loss': '2.416221', 'train_acc': '0.540140', 'valid_loss': '1.072499', 'valid_acc': '0.838631'}
+{'epoch': '0002', 'train_loss': '0.861861', 'train_acc': '0.851954', 'valid_loss': '0.513159', 'valid_acc': '0.903423'}
+{'epoch': '0003', 'train_loss': '0.501707', 'train_acc': '0.903694', 'valid_loss': '0.365354', 'valid_acc': '0.926650'}
+{'epoch': '0004', 'train_loss': '0.362634', 'train_acc': '0.925672', 'valid_loss': '0.296672', 'valid_acc': '0.933985'}
+{'epoch': '0005', 'train_loss': '0.280905', 'train_acc': '0.934371', 'valid_loss': '0.280596', 'valid_acc': '0.936430'}
+{'epoch': '0006', 'train_loss': '0.254990', 'train_acc': '0.937118', 'valid_loss': '0.262645', 'valid_acc': '0.940098'}
+{'epoch': '0007', 'train_loss': '0.231915', 'train_acc': '0.940324', 'valid_loss': '0.255474', 'valid_acc': '0.925428'}
+{'epoch': '0008', 'train_loss': '0.192442', 'train_acc': '0.950244', 'valid_loss': '0.220377', 'valid_acc': '0.946210'}
+{'epoch': '0009', 'train_loss': '0.163469', 'train_acc': '0.959249', 'valid_loss': '0.215704', 'valid_acc': '0.944988'}
+{'epoch': '0010', 'train_loss': '0.155733', 'train_acc': '0.959096', 'valid_loss': '0.223175', 'valid_acc': '0.940098'}
+{'epoch': '0011', 'train_loss': '0.150089', 'train_acc': '0.959554', 'valid_loss': '0.220589', 'valid_acc': '0.944988'}
+{'epoch': '0012', 'train_loss': '0.154149', 'train_acc': '0.956349', 'valid_loss': '0.224056', 'valid_acc': '0.944988'}
+{'epoch': '0013', 'train_loss': '0.129248', 'train_acc': '0.965659', 'valid_loss': '0.223066', 'valid_acc': '0.938875'}
+{'epoch': '0014', 'train_loss': '0.125063', 'train_acc': '0.965354', 'valid_loss': '0.217449', 'valid_acc': '0.944988'}
+{'epoch': '0015', 'train_loss': '0.117510', 'train_acc': '0.968864', 'valid_loss': '0.190636', 'valid_acc': '0.948655'}
+{'epoch': '0016', 'train_loss': '0.118217', 'train_acc': '0.966422', 'valid_loss': '0.196016', 'valid_acc': '0.949878'}
+{'epoch': '0017', 'train_loss': '0.112734', 'train_acc': '0.966880', 'valid_loss': '0.212886', 'valid_acc': '0.938875'}
+{'epoch': '0018', 'train_loss': '0.112814', 'train_acc': '0.968864', 'valid_loss': '0.198145', 'valid_acc': '0.943765'}
+{'epoch': '0019', 'train_loss': '0.105522', 'train_acc': '0.969170', 'valid_loss': '0.186463', 'valid_acc': '0.949878'}
+{'epoch': '0020', 'train_loss': '0.106457', 'train_acc': '0.970849', 'valid_loss': '0.197783', 'valid_acc': '0.947433'}
+
+Training completed in: 14m 44s
+-------------------------------
+
+Starting final evaluation on Test dataset
+Test Loss: 0.2639 	Acc%: 92.1%
+
+Test evaluation completed in: 0m 4s
+-------------------------------
+
+Checkpoint items:
+
+{'best_model_param_path': PosixPath('out/best_model_param_efficientnet_b0.pth'),
+ 'best_state_dict': OrderedDict([...]),
+ 'best_val_acc': 94.988,
+ 'class_to_idx': {...},
+ 'decoupled_weight_decay': True,
+ 'dropout': 0.2,
+ 'hidden_units_list': [...],
+ 'learning_rate': 0.001,
+ 'model_name': 'efficientnet_b0',
+ 'momentum_beta1': 0.8,
+ 'num_classes': 102,
+ 'num_epochs': 20,
+ 'optimizer_state': {...},
+ 'out_path': PosixPath('out'),
+ 'state_dict': OrderedDict([...]),
+ 'test_acc': 92.063,
+ 'training_history_path': PosixPath('out/training_history_efficientnet_b0.csv')}
+-------------------------------
+
+Saving final checkpoint...
+
+Saved checkpoint in: out/checkpoint_efficientnet_b0.pth
+(zpyenv3) max@m221:z0202$
+
+```
+
+![png](./z0202/demo_files/demo_3_1.png)<br>
 
 ## ML with Pytorch
-Email me at example@email.com
+__Course Skills__:<br>
+- __Supervised Learning:__ Naive bayes classifiers | Model evaluation | Support vector machines | Decision trees | Convolutional kernels
+| scikit-learn | Perceptron | Categorical data visualization | Statistical modeling fundamentals | Chart types |
+Quantitative data visualization | Linear regression | Spam detection | Logistic regression | Professional presentations |
+Hyperparameter tuning<br>
+- __Introduction to Neural Networks with PyTorch:__ Gradient descent | AI algorithms in Python | Training neural networks | NumPy | Backpropagation | Overfitting
+prevention | Deep learning fluency | PyTorch<br>
+- __Unsupervised Learning:__ Gaussian mixture models | Single linkage clustering | K-means clustering | Dimensionality reduction | Market
+segmentation | Cluster models | Principal component analysis | Independent component analysis | Dbscan<br>
+
+### Finding Donors Project (Supervised)
+
+### Create Your Own Image Classifier (Deep Learning)
+The goal for this project is to create an image classifier for [CIFAR10](https://www.cs.toronto.edu/~kriz/cifar.html) images, which are 32x32 images!
+The idea is to use ResNet18 which is used for input image size `224x224` with `1000` classes at output, and modified for our image size with `10` classes at output, and re-train the full model without keeping any layer/weight in frozen mode.
+
+#### ResNet18-CIFAR10 Mode Diagram
+![png](./z0301/demo_files/demo_42_0.png)
+
+### Sample CIFAR10 images
+![png](./z0301/demo_files/demo_13_0.png)
+
+#### Training Progress
+
+![png](./z0301/demo_files/demo_25_1.png)
+
+#### Train/Validation/Test Accuracy
+```consol
+    Evaluate Training Set with best-model
+    Eval Loss: 0.0027 	Acc%: 100.0%
+
+    Evaluate Validation Set with best-model
+    Eval Loss: 0.1626 	Acc%: 95.5%
+[Link: https://huggingface.co/spaces/yxar/cifar10-classifier](https://huggingface.co/spaces/yxar/cifar10-classifier)
+
+![image.png](./z0301/demo_files/e5759249-7099-469b-8dd0-5bd6c99e3c27.png)
+
+
+    Evaluate TEST Set with best-model
+    Eval Loss: 0.1828 	Acc%: 95.0%
+```
+
+#### Confusion Matrix on Test Data (10 classes)
+![png](./z0301/demo_files/demo_32_0.png)
+
+#### Visualizing trained Model Filters (What is the AI seeing?)
+![png](./z0301/demo_files/demo_34_0.png)
+
+
+#### What make AI decide at last layers? (Grad-CAM)
+**Grad-CAM** (_Gradient-weighted Class Activation Mapping_) is a powerful technique for "explainable AI."
+It produces a heatmap over an image, highlighting the specific pixels that the model used to make its decision.
+For example, if the model predicts "dog," Grad-CAM might show high intensity around the ears and snout, proving it isn't just looking at the grass in the background.<br>
+![png](./z0301/demo_files/demo_38_0.png)
+
+#### Create Gradio App on Hugging Face (Free Tire)
+
+Note: on free tire, model will stop after a while; when we visit we have to trigger the build again, take some times, then we can use the model<br>
+[Link: https://huggingface.co/spaces/yxar/cifar10-classifier](https://huggingface.co/spaces/yxar/cifar10-classifier)
+
+![image.png](./z0301/demo_files/e5759249-7099-469b-8dd0-5bd6c99e3c27.png)
+
+
+
+
+### Identify Customer Segments (Unsupervised)
