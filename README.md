@@ -246,6 +246,30 @@ prevention | Deep learning fluency | PyTorch<br>
 segmentation | Cluster models | Principal component analysis | Independent component analysis | Dbscan<br>
 
 ### Finding Donors Project (Supervised)
+The goal of this project is to use `scikit-learn` tools to find potential donors for charity based on census data, while the binary target (income) has an unbalanced distribution.
+`Adaboost` selected for training and hyperparameter optimization, and considering unbalanced target, the `F0.5-Score` used as metric, after some round of course tuning, the following plot shows the final fine tuning of 3 selected hyperparameters
+
+![png](./z0302/demo_files/demo_2_0.png)
+
+
+
+#### Discussion
+
+|     Metric     | Unoptimized Model | Optimized Model | Optimized Model on reduced data |
+| :------------: | :---------------: | :-------------: | :-----------------------------: |
+| Accuracy Score |      0.8284       |     0.8692      |               0.8582            |
+| F-score        |      0.6478       |     0.7475      |               0.7251            |
+
+
+
+- optimized model provide `10%` improvement on our `F-Score` metric which is proper metric for our target with un-balanced distribution.
+- Using `feature_importances_` available for `AdaBoost`, we can select top 5 (most important) features, and use them as reduced data/feature, and the question is:
+- _If training time was a factor, would you consider using the reduced data as your training set?_
+  - If training time or computational resources were a constraint, I would **strongly consider** using the reduced dataset. In a production environment, the "cost" of training and the **inference latency** (the time it takes for the model to make a single prediction) are often more critical than a marginal 2% gain in F-score.
+  - However, this decision is governed by the **Rule of Diminishing Returns**. As noted, our top 5 features represent roughly **80% of the cumulative importance**. If the application is high-stakes—such as a large-scale charity campaign where a 2% increase represents millions of dollars in potential donations—I would aim for a "middle ground," selecting enough features to reach a **90-95% importance threshold** to recover that lost performance while still saving time.
+  - __The rule of diminishing returns in feature selection__ states that
+adding more features to a machine learning model initially increases performance, but eventually yields smaller, marginal gains. Beyond an optimal point, additional features may lead to higher computational costs and lower performance, often referred to as negative returns
+
 
 ### Create Your Own Image Classifier (Deep Learning)
 The goal for this project is to create an image classifier for [CIFAR10](https://www.cs.toronto.edu/~kriz/cifar.html) images, which are 32x32 images!
