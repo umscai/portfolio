@@ -88,7 +88,7 @@ Sample elapsed time for classification of 40 images:
 - VGG16:  17 sec
 - ResNet18: 5 sec
 - AlexNet: 2 sec
-<br>
+
 ![png](./z0201/demo_files/demo_3_0.png)<br>
 
 ### Deep Learning-Based Botanical Classification via Transfer Learning
