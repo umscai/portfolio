@@ -321,3 +321,73 @@ Note: on HuggingFace free tire space, model will stop/sleep after a while; when 
 
 
 ### Identify Customer Segments (Unsupervised)
+**Goal:** Identify the core customer base for a German mail-order company by applying unsupervised learning to demographic data. By segmenting the general population and comparing it against the existing customer base, we can pinpoint which demographics are most likely to respond to marketing efforts.
+
+#### 1. Robust Data Preprocessing & Strategy
+
+The dataset presented significant real-world challenges, including complex missingness and mixed data types.
+
+* **Missing Data Analysis:** Identified that data was **Missing Not at Random (MNAR)**. Instead of simple deletion, rows with high missingness were isolated as a distinct "special cluster" to be integrated into the final analysis, ensuring no loss of potential behavioral insights.
+* **Feature Engineering:** Standardized disparate missing value codes to `NaN`, performed log transformations on skewed numerical features to normalize distributions, and re-engineered mixed/categorical variables for compatibility with distance-based algorithms.
+* **Scaling & Imputation:** Applied a consistent pipeline of median imputation and standard scaling to prepare the data for dimensionality reduction.
+
+#### 2. Dimensionality Reduction (PCA)
+
+To handle multicollinearity and reduce noise, I utilized **Principal Component Analysis (PCA)**.
+
+* **Variance Goal:** Retained **90% of the explained variance**.
+* **Feature Interpretation:** Analyzed the top positive and negative feature loadings for the first 3 PCA components to understand the underlying demographic "drivers" (e.g., wealth, household size, or movement patterns).
+
+#### 3. Clustering & Optimal K Selection
+
+I employed **K-Means Clustering** to segment the population.
+
+* **Evaluation:** While the Elbow Method and Calinski-Harabasz scores showed a strict decrease, I utilized **Silhouette Scores** to provide deeper insight into cluster separation and stability, eventually identifying the optimal number of segments.
+* **Segment Characterization:** Integrated the "high-missingness" rows back into the analysis to ensure a comprehensive view of the population.
+
+#### 4. Business Insights & Impact
+
+By comparing the cluster proportions between the general population and the customer dataset, I identified:
+
+* **The Core Target (Overrepresented):** Specific clusters (e.g., Clusters 5 and 14) where the company has a high penetration rate.
+* **The "Cold" Segments (Underrepresented):** Demographics (e.g., Clusters 3 and 4) that rarely engage with the brand.
+* **Actionable Strategy:** Using `inverse_transform` on cluster centroids, I mapped these segments back to their original demographic attributes (age, income, social status), providing the marketing team with a clear "persona" for future targeted campaigns.
+
+---
+
+#### Overall Bloack diagram
+![png](./z0303/demo_files/demo_149_0.png)
+
+#### missingness percentage on columns
+![png](./z0303/demo_files/demo_18_1.png)
+
+### missingness percentage on rows
+![png](./z0303/demo_files/demo_26_1.png)
+
+### sample distribution comparison of rows with low and high miggingness
+__Missing Not at Random (MNAR)__
+
+![png](./z0303/demo_files/demo_33_1.png)
+
+![png](./z0303/demo_files/demo_33_9.png)
+
+### Selecting number of PCA Components
+
+![png](./z0303/demo_files/demo_83_0.png)
+
+### Top-5 (positive) and Bottom-5 (negative) features on PCA component-1
+
+
+![png](./z0303/demo_files/demo_89_0.png)
+
+### selecting optimum number of clusters with Silhouette score
+
+![png](./z0303/demo_files/demo_100_1.png)
+
+
+### cluster proportion comparison (population vs customer)
+
+- __Overrepresented Customers (The Core Target)__ (cluster 5 and 14, and to a lesser extent, 6 and 8)
+- __Underrepresented Clusters (The "Cold" Segments)__ (Cluster 3 and 4, and 10)
+
+![png](./z0303/demo_files/demo_131_0.png)
