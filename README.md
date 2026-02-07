@@ -12,6 +12,8 @@
   - [Finding Donors Project (Supervised)](#finding-donors-project-supervised)
   - [Create Your Own Image Classifier (Deep Learning)](#create-your-own-image-classifier-deep-learning)
   - [Identify Customer Segments (Unsupervised)](#identify-customer-segments-unsupervised)
+* [Agentic AI](#agentic-ai)
+  - [Autonomous Trip Planner](#autonomous-trip-planner)
 
 ## Generative AI
 __Course Skills__:<br>
@@ -391,3 +393,15 @@ __Missing Not at Random (MNAR)__
 - __Underrepresented Clusters (The "Cold" Segments)__ (Cluster 3 and 4, and 10)
 
 ![png](./z0303/demo_files/demo_131_0.png)
+
+## Agentic AI
+__Course Skills__<br>
+- __Prompting for Effective LLM Reasoning and Planning__ :Iterative Prompt Development | Implementing Role-Based Prompting | Feedback Loop Design | Persona-Based Prompt Design | Implementing Prompt Chains | Systematic Prompt Refinement | CoT and ReAct | Agentic Reasoning Frameworks | Prompt Chain Design | Implementing Feedback Loops
+- __Agentic Workflows__: Agentic Task Routing Design | Implementing Agentic Workflows | Implementing Agent Orchestration | Agentic Iterative Refinement Workflow Design | Agentic Workflow Design & Visualization | Implementing Parallel Agent Workflows | Implementing Sequential Task Prompt Chain Workflows | Agentic Task Routing | Agent Orchestration Design | Sequential Task Decomposition for Prompt Chaining | Implementing Reflective AI Workflows | Agentic Parallel Workflow Design
+- __Building Agents__: Implementing API Integration for Agents | Implementing Single-agent RAG | Implementing AI Agent Evaluation | State Management for AI Agents | API Integration for Agents | Implementing Long-term Memory Management for AI Agents | Agent Tool Use | Database Interaction for AI Agents | Long-term Memory Management for AI Agents | Implementing Agent Memory | Implementing State Management for AI Agents | Agent Memory Design | Implementing Agent Tool Use | Web Search Integration & Data Retrieval for AI Agents | Evaluating AI Agents | Implementing Database Interaction for AI Agents | Implementing LLM Structured Outputs | Single-Agent Retrieval Augmented Generation | Implementing Web Search Integration and Data Retrieval for AI Agents | LLM Structured Outputs
+- __Multi-Agent Systems__: Multi-Agent System Design | Multi-Agent Implementation | Multi-Agent State Management Concepts | Implementing Multi-Agent Orchestration | Multi-Agent Systems | Implementing Multi-Agent State Coordination | Multi-Agent Agent Orchestration Concepts | Implementing Multi-Agent Routing | Multi-Agent State Coordination Concepts | Implementing Multi-Agent RAG | Multi-Agent Routing Concepts | Implementing Multi-Agent State Management | Multi-Agent RAG Concepts
+
+### Autonomous Trip Planner
+We built an Autonomous Trip Planner that creates personalized itineraries for travelers based on budget, interests, and timing. Our implementation compares CoT and ReAct prompting strategies. To ensure accuracy, the agent utilizes a specialized toolkit featuring weather updates, activity search, and mathematical/validation tools. See the diagram below for a breakdown of our ReAct loop implementation.
+
+![png](./z0401/demo_files/demo_4_0.png)
