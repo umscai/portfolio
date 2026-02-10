@@ -14,6 +14,7 @@
   - [Identify Customer Segments (Unsupervised)](#identify-customer-segments-unsupervised)
 * [Agentic AI](#agentic-ai)
   - [Autonomous Trip Planner](#autonomous-trip-planner)
+  - [Agentic Jira-Style Management](#agentic-jira-style-management)
 
 ## Generative AI
 __Course Skills__:<br>
@@ -405,3 +406,35 @@ __Course Skills__<br>
 We built an Autonomous Trip Planner that creates personalized itineraries for travelers based on budget, interests, and timing. Our implementation compares CoT and ReAct prompting strategies. To ensure accuracy, the agent utilizes a specialized toolkit featuring weather updates, activity search, and mathematical/validation tools. See the diagram below for a breakdown of our ReAct loop implementation.
 
 ![png](./z0401/demo_files/demo_4_0.png)
+
+### Agentic Jira-Style Management
+
+The goal of this project is to implement a robust multi-agent ecosystem designed to transform high-level **Product Specification Documents** into actionable project components—specifically **User Stories, Features, and Development Engineering Tasks**.
+
+By leveraging an agentic workflow that mirrors standard Jira-based project management methodologies, the system automates the breakdown of complex requirements through action planning, routing, and validation.
+
+#### The Agent Core
+
+The framework utilizes a specialized set of agents, each serving a distinct role in the pipeline:
+
+* **Prompting Tier:** Includes `DirectPromptAgent`, `AugmentedPromptAgent`, and `KnowledgeAugmentedPromptAgent`.
+* **Knowledge Tier:** The `RAGKnowledgePromptAgent` handles retrieval-augmented generation to ensure context accuracy.
+* **Orchestration Tier:**
+* **`RoutingAgent`**: Directs tasks to the appropriate specialized agent.
+* **`ActionPlanningAgent`**: Devises the step-by-step execution strategy for complex requests.
+* **`EvaluationAgent`**: Validates outputs to ensure high-quality, project-ready documentation.
+
+---
+
+#### Key Workflow Stages
+
+1. **Input:** Ingestion of Product Specification Documents.
+2. **Orchestration:** The `ActionPlanningAgent` and `RoutingAgent` determine the necessary steps and assign agents.
+3. **Decomposition:** Content is broken down into a hierarchical structure (**User Stories → Features → Engineering Tasks**).
+4. **Validation:** The `EvaluationAgent` reviews the output against the original specs for consistency and technical feasibility.
+
+---
+
+The following block diagram show a simplified version of the this workflow
+
+![png](./z0402/demo_files/demo_4_0.png)
