@@ -15,6 +15,7 @@
 * [Agentic AI](#agentic-ai)
   - [Autonomous Trip Planner](#autonomous-trip-planner)
   - [Agentic Jira-Style Management](#agentic-jira-style-management)
+  - [AI Research Agent on Gaming Industry](#ai-research-agent-on-gaming-industry)
 
 ## Generative AI
 __Course Skills__:<br>
@@ -438,3 +439,37 @@ The framework utilizes a specialized set of agents, each serving a distinct role
 The following block diagram show a simplified version of the this workflow
 
 ![png](./z0402/demo_files/demo_4_0.png)
+
+---
+### AI Research Agent on Gaming Industry
+
+**Project Overview**
+The objective of this project is to develop a custom AI agent from scratch using **pure Python**, intentionally avoiding existing agentic frameworks to ensure full control over the architecture.
+
+**Core Features:**
+
+* **State Machine Logic:** Orchestrates the agent's reasoning steps and transitions.
+* **Session-Based Memory:** Implements short-term memory to maintain context across multi-turn conversations.
+* **Dynamic Tool Access:** Utilizes function-calling to interface with a local **Vector Database** for domain-specific game knowledge.
+* **Adaptive Retrieval:** If local data is insufficient, the agent autonomously switches to **Tavily Web Search** to fetch real-time information.
+* **Streamlit Interface:** A clean, user-friendly GUI for real-time interaction.
+
+#### Project block-diagram
+
+![png](./z0403/demo_files/demo_3_0.png)
+
+### Agent State Machine
+
+![png](./z0403/demo_files/demo_4_0.png)
+
+### GUI Local Vector DB management
+
+![png](./z0403/demo_files/demo_5_0.png)
+
+### Sample User Chat
+
+![png](./z0403/demo_files/demo_6_0.png)
+
+### Analytics on Tool Calls
+
+![png](./z0403/demo_files/demo_7_0.png)
