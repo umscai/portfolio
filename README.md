@@ -16,6 +16,7 @@
   - [Autonomous Trip Planner](#autonomous-trip-planner)
   - [Agentic Jira-Style Management](#agentic-jira-style-management)
   - [AI Research Agent on Gaming Industry](#ai-research-agent-on-gaming-industry)
+  - [Multi-Agent Orchestration System](#multi-agent-orchestration-system)
 
 ## Generative AI
 __Course Skills__:<br>
@@ -473,3 +474,34 @@ The objective of this project is to develop a custom AI agent from scratch using
 ### Analytics on Tool Calls
 
 ![png](./z0403/demo_files/demo_7_0.png)
+
+---
+
+### Multi-Agent Orchestration System
+
+### **Project Overview**
+
+The goal of this project was to develop an intelligent **multi-agent orchestration system** designed to automate complex customer workflows. At its core, a **Central Coordinator** analyzes customer intent to route requests to specialized sub-agents. These agents collaborate to execute tasks such as:
+
+* **Inventory Management:** Real-time checks for specific paper supplies.
+* **Dynamic Quoting:** Generating strategic price estimates by retrieving historical data and market trends.
+* **Order Fulfillment:** Processing multi-item orders and updating databases.
+
+Each agent is equipped with specific tools to read/write to the database and perform external searches, ensuring a seamless end-to-end automation process.
+
+### **Key Findings & Performance**
+
+Testing across various inventory coverage levels revealed a direct correlation between stock availability and financial performance. Key observations include:
+
+* **Revenue Growth:** Higher inventory coverage consistently led to increased sales and higher net profit.
+* **Automated Restocking:** Although agents autonomously triggered re-orders (classified as operational costs) to maintain stock levels, the resulting sales volume significantly outweighed these expenses.
+* **Scalability:** The trend confirms that maximizing "active inventory" coverage is the primary driver for profitability within this autonomous framework.
+
+---
+#### Project block-diagram
+
+![png](./z0404/demo_files/demo_3_0.png)
+
+#### total-assets change and order fulfillment
+
+![png](./z0404/demo_files/demo_5_0.png)
