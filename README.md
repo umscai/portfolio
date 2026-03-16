@@ -17,6 +17,9 @@
   - [Agentic Jira-Style Management](#agentic-jira-style-management)
   - [AI Research Agent on Gaming Industry](#ai-research-agent-on-gaming-industry)
   - [Multi-Agent Orchestration System](#multi-agent-orchestration-system)
+* [Deep Learning with Pytorch](#deep-learning-with-pytorch)
+  - [CNN from scratch for MNIST](#cnn-from-scratch-for-mnist)
+
 
 ## Generative AI
 __Course Skills__:<br>
@@ -505,3 +508,29 @@ Testing across various inventory coverage levels revealed a direct correlation b
 #### total-assets change and order fulfillment
 
 ![png](./z0404/demo_files/demo_5_0.png)
+
+---
+
+##  Deep Learning with Pytorch
+__Course Skills__<br>
+- __Introduction to Deep Learning__:Neural networks | Gradient descent | Overfitting prevention | scikit-learn | Deep learning | Deep learning tools | Model performance metrics | Perceptron | PyTorch | Advanced probability | Training neural networks
+- __Convolutional Neural Networks__: Image pre-processing | Image segmentation | Neural network initialization | Bounding boxes | Semantic image segmentation | Convolutional kernels | Training neural networks | U-net | PyTorch | Convolutional neural networks | Autoencoders | Image classification | Transfer learning | Model training | Object detection
+- __RNNs and Transformers__: Recurrent neural networks | Training neural networks | Backpropagation | NLP transformers | Hyperparameter tuning | GPT | Bert | Long-short term memory networks | Neural networks | Word2vec
+- __Building Generative Adversarial Networks__: Generative adversarial networks | Model evaluation | Deep learning techniques | Markov games | Hyperparameter tuning | Deep learning model optimization | Cyclegan | Image generation
+
+### CNN from scratch for MNIST
+## **Project Overview**
+
+This is my **first deep learning project**, where I built a Convolutional Neural Network (CNN) from scratch to solve the classic **MNIST** handwritten digit classification challenge.
+
+Despite using a relatively simple architecture—consisting of only **two convolutional layers**—I achieved a high test accuracy of **99.15%**. This performance was driven by two key optimization strategies:
+
+* **Data Augmentation:** Expanding the training set with transformations to improve model robustness.
+* **Hyperparameter Optimization:** Systematically tuning the network to find the most efficient configuration for the dataset.
+
+### Network Diagram
+
+
+![png](./z0501/demo_files/demo_3_0.png)
+
+---
