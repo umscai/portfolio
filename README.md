@@ -20,6 +20,7 @@
 * [Deep Learning with Pytorch](#deep-learning-with-pytorch)
   - [CNN from scratch for MNIST](#cnn-from-scratch-for-mnist)
   - [Landmark Classification](#landmark-classification)
+  - [Multilingual Sentiment Analysis](#multilingual-sentiment-analysis)
 
 
 ## Generative AI
@@ -588,3 +589,35 @@ The following graphs illustrate the training dynamics for these models:
 
 ### Sample Run
 ![png](./z0502/demo_files/demo_10_0.png)
+
+---
+
+### Multilingual Sentiment Analysis
+This project focuses on building a **Multilingual Sentiment Analysis** pipeline by leveraging the power of pre-trained Transformer models. Instead of training new models from scratch, it utilizes a "translation-first" approach to process text in various languages.
+
+---
+
+#### **Core Components**
+
+The system operates through a two-stage architectural pipeline:
+
+1.  **Translation Engine (MarianMT):**
+    * Uses the **Helsinki-NLP** (MarianMT) models to standardize input.
+    * Specific models like `opus-mt-fr-en` (French to English) and `opus-mt-es-en` (Spanish to English) are used to convert non-English text into English.
+    * This allows the system to support multiple languages without needing a specific sentiment model for each one.
+
+2.  **Sentiment Classifier (DistilBERT):**
+    * Uses the `distilbert-base-uncased-finetuned-sst-2-english` model via the Hugging Face `pipeline` API.
+    * **DistilBERT** is a lighter, faster version of BERT that retains roughly 97% of its performance, making it ideal for efficient sentiment detection (Positive/Negative).
+
+---
+
+#### **Key Highlights**
+
+* **Efficiency:** By using **pre-trained models**, the project avoids the heavy computational costs and large dataset requirements of model training.
+* **Modular Design:** The translation and analysis steps are decoupled, meaning you can easily add more languages by simply loading additional MarianMT tokenizers and models.
+* **Accuracy:** Using a model fine-tuned on the **SST-2** (Stanford Sentiment Treebank) dataset ensures high-quality sentiment predictions for the translated English text.
+
+> **Note:** This approach is particularly effective because it taps into the vast amount of English-language training data available for sentiment analysis, bridging the gap for other languages through high-fidelity translation.
+
+---
