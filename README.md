@@ -583,3 +583,8 @@ The following graphs illustrate the training dynamics for these models:
 
 #### Transfer learning
 ![png](./z0502/demo_files/demo_9_0.png)
+
+
+
+### Sample Run
+![png](./z0502/demo_files/demo_10_0.png)
