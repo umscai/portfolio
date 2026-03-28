@@ -21,6 +21,7 @@
   - [CNN from scratch for MNIST](#cnn-from-scratch-for-mnist)
   - [Landmark Classification](#landmark-classification)
   - [Multilingual Sentiment Analysis](#multilingual-sentiment-analysis)
+  - [Face Generation](#face-generation)
 
 
 ## Generative AI
@@ -621,3 +622,78 @@ The system operates through a two-stage architectural pipeline:
 > **Note:** This approach is particularly effective because it taps into the vast amount of English-language training data available for sentiment analysis, bridging the gap for other languages through high-fidelity translation.
 
 ---
+
+
+### Face Generation
+The goal of this project is to generate face images using Generative Adversarial Network (GAN) based on the given 32600 (64x64 RGB) images.
+
+---
+
+#### 1. Core Architectures & Methodology
+
+The project utilizes two distinct approaches to handle the adversarial training process:
+
+* **DCGAN(Deep Convolutional GAN):** The baseline. It uses standard convolutional layers and the Binary Cross Entropy (BCE) loss (more accuratly BCEWithLogitsLoss for better computational stability). While effective, it is notoriously prone to "mode collapse" and instability.
+* **WGAN-GP(Wasserstein GAN with Gradient Penalty):** A more robust alternative that replaces the traditional "Discriminator" with a "Critic." It uses the Earth Mover’s distance to measure the gap between distributions, using a **Gradient Penalty** to enforce 1-Lipschitz continuity, which prevents the exploding/vanishing gradients common in GANs.
+
+---
+
+#### 2. Advanced Stabilization Techniques
+Beyond the basic models, we incorporated other sophisticated "tricks" to push performance:
+
+* **TTUR (Two-Time-Scale Update Rule):** provide the Discriminator and Generator with different learning rates (faster for discriminator). This ensures the Discriminator stays "trained" enough to provide useful gradients to the Generator without overpowering it.
+* **Instance Noise:** By adding Gaussian noise to both real and fake images before feeding them to the Discriminator, we soften the decision boundary. This prevents the Discriminator from becoming too perfect too quickly, which often halts Generator learning. (Note that noise only added during first 60% of training, and removed during last 40%)
+* **EMA (Exponential Moving Average):** Instead of using the Generator weights from the very last iteration, we used a weighted average of weights over time. This results in much smoother, less "jittery" facial features in the final output.
+* **Asymmetric Training (Heuristic Update Scheduling)** : we used $n_{critic}$ (2 for DCGAN and 5 for WGAN-GP) as number of iterations the discriminator/critic is trained for every one iteration of the generator. Logically, If the discriminator is weak, the generator receives "garbage" feedback and learns nothing. If the discriminator is near-optimal, the generator receives a clear signal on exactly how to improve
+
+---
+
+#### 3. Evaluation Metrics
+
+* **FID (Fréchet Inception Distance):** This is your primary quantitative metric. It measures the distance between the feature vectors of real images and fake images. **A lower score** means the synthetic faces are statistically closer to the real dataset.
+* **t-SNE (t-Distributed Stochastic Neighbor Embedding):** This is your qualitative check. By projecting high-dimensional image data into 2D space, we can see if the generated images "cluster" in the same areas as real images, or if they are stuck in a narrow "mode."
+---
+
+#### 4. Analysis of Results
+
+##### The "Instance Noise" Advantage
+Comparing **DCGAN_E50_N1** (FID 25.29) vs. **DCGAN_E50_N0** (FID 31.85) shows that Instance Noise significantly improved the model's ability to generalize. It lowered the FID by over 6 points, proving it helped stabilize the training manifold.
+
+##### Diminishing Returns on Training
+Interestingly, doubling the epochs from 50 to 100 (**DCGAN_E100_N1**) actually caused a slight *regression* in FID (26.06 vs 25.29). This suggests the model may have begun to overfit or experienced slight "oscillation" in the later stages of training.
+However with 100 epoch, t-SNE seems better in term of fake cluster is shifted a little more into center of real cluster!
+
+##### The WGAN-GP Paradox
+The **WGAN-GP** performed significantly worse (FID 47.13) than the standard DCGAN. While WGAN-GP is theoretically more stable, it often requires much longer training times or specific hyperparameter tuning (like a higher $n_{critic}$ ratio) to surpass a well-tuned DCGAN on smaller 64x64 datasets.
+
+---
+
+**Summary Table of Results**
+
+| Legend | Model | Epochs | Instance Noise | FID (Lower is Better) |
+| :--- | :--- | :--- | :--- | :--- |
+| DCGAN_E50_N1 | **DCGAN** | **50** | **Yes** | **25.29 (Best FID)** |
+| DCGAN_E50_N0 | DCGAN | 50 | No | 31.85 |
+| DCGAN_E100_N1 | DCGAN | 100 | Yes | **26.06 (better t-SNE)** |
+| WGAN-GP_E100_N1 | WGAN-GP | 100 | Yes | 47.13 |
+
+
+---
+
+__Sample generated faces__
+
+![png](./z0504/demo_files/demo_5_0.png)
+
+
+
+
+__Sample Training Loss__
+
+![png](./z0504/demo_files/demo_6_0.png)
+
+
+__Sample T-SNE plot__
+
+![png](./z0504/demo_files/demo_7_0.png)
+
+
