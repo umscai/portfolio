@@ -19,6 +19,7 @@
   - [Multi-Agent Orchestration System](#multi-agent-orchestration-system)
 * [Deep Learning with Pytorch](#deep-learning-with-pytorch)
   - [CNN from scratch for MNIST](#cnn-from-scratch-for-mnist)
+  - [Landmark Classification](#landmark-classification)
 
 
 ## Generative AI
@@ -534,3 +535,51 @@ Despite using a relatively simple architecture—consisting of only **two convol
 ![png](./z0501/demo_files/demo_3_0.png)
 
 ---
+
+### Landmark Classification
+The objective of this project is to classify landmark images using two distinct approaches:
+1.  **Custom Architectures:** Building and training Convolutional Neural Networks (CNNs) from scratch.
+2.  **Transfer Learning:** Leveraging a pre-trained **ResNext50** model.
+
+#### Custom CNN Architectures
+Given the dataset size—approximately **5,000 images across 50 classes**—training complex models from scratch is challenging due to the risk of overfitting. I designed and evaluated three architectural variations:
+
+* **Model A (Simple):** Backbone uses $N$ single-Conv2d layers; Head uses a 2-layer Linear network (following a Flatten layer).
+* **Model B (Complex):** Backbone uses $N$ double-Conv2d (back-to-back) blocks; Head uses a 2-layer Linear network (following Global Average Pooling).
+* **Model C (Hybrid):** Backbone uses $N$ single-Conv2d layers; Head uses a 2-layer Linear network (following Global Average Pooling).
+
+
+
+---
+
+#### Scratch Model Performance Comparison
+The models were evaluated based on training/validation loss and accuracy. The legend format (e.g., `C_L5_F64_TestAcc72`) indicates the model type, number of layers ($L$), initial filter count ($F$), and final test accuracy.
+
+| Legend | Model | Layers ($L$) | Filters ($F$) | Test Accuracy |
+| :--- | :--- | :--- | :--- | :--- |
+| **A_L5_F32** | `MyModelA` | 5 | 32 | **59%** |
+| **B_L5_F32** | `MyModelB` | 5 | 32 | **71%** |
+| **B_L5_F64** | `MyModelB` | 5 | 64 | **67%** |
+| **C_L5_F32** | `MyModelC` | 5 | 32 | **70%** |
+| **C_L5_F64** | `MyModelC` | 5 | 64 | **72%** |
+
+---
+
+#### Transfer Learning Performance
+By utilizing a pre-trained **ResNext50** model, performance significantly improved compared to the scratch models:
+
+* **Phase 1 (Feature Extraction):** Training only the classifier head for 15 epochs yielded ~**70% accuracy**.
+* **Phase 2 (Fine-Tuning):** Training the full model for an additional 10 epochs increased the final accuracy to **84%**.
+
+
+
+The following graphs illustrate the training dynamics for these models:
+
+
+#### CNN from Scratch
+![png](./z0502/demo_files/demo_6_0.png)
+
+
+
+#### Transfer learning
+![png](./z0502/demo_files/demo_9_0.png)
