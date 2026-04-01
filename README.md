@@ -38,12 +38,43 @@ Implementation<br>
 
 ### Teaching an LLM to Count (GRPO)
 The objective of this project is to augment a pre-trained **Large Language Model (LLM)** with a specialized cognitive skill: precise character-level frequency analysis (letter counting). Standard LLMs often struggle with this due to sub-word tokenization, which obscures individual characters. We will move beyond zero-shot or few-shot prompting to implement a robust, automated fine-tuning pipeline.
+
+#### Technical Methodology
+
+1. **Base Model Selection:** We begin with a high-performance, pre-trained base model (e.g., **Qwen2.5-3B-Instruct**), which provides a strong linguistic foundation but requires domain-specific alignment for granular character counting.
+2. **Fine-Tuning Architecture (PEFT/LoRA):** To maintain computational efficiency and prevent catastrophic forgetting, we utilize **Parameter-Efficient Fine-Tuning (PEFT)**. Specifically, we apply **LoRA (Low-Rank Adaptation)** to the attention and MLP layers, training only a small subset of weights rather than the entire parameter space.
+3. **Reinforcement Learning Framework (GRPO):** Rather than standard Supervised Fine-Tuning (SFT), we will employ **Group Relative Policy Optimization (GRPO)**. This is a "critic-free" RL framework that:
+  * Generates a group of multiple candidate responses for each prompt.
+  * Scores them against each other to calculate "relative advantage."
+  * Eliminates the need for a separate Value Model, significantly reducing VRAM requirements.
+4. **Reward Function Engineering:** To automate the alignment process and avoid **RLHF (Reinforcement Learning from Human Feedback)**, we define deterministic reward functions:
+  * **Accuracy Reward:** Binary or scalar score based on the mathematical correctness of the count.
+  * **Format Reward:** High weight given to responses that follow a specific "Chain-of-Thought" (CoT) format (e.g., using `<think>` tags).
+
+5. **Compute Stack (Unsloth & vLLM):**
+  * **Unsloth:** Used as the training backend to accelerate the LoRA gradient updates and minimize memory overhead.
+  * **vLLM:** (Virtual LLM) Integrated as the fast inference engine to handle the high-throughput generation required for the GRPO group sampling.
+
+#### GRPO Training Architecture
+
+| Component | Responsibility | Technical Benefit |
+| --- | --- | --- |
+| **vLLM (Rollout Engine)** | Fast generation of  responses per prompt | Drastically reduces the time spent in the "inference" phase of RL training. |
+| **Reward Functions** | Deterministic verifiers (Python logic) | Eliminates human-in-the-loop, allowing for millions of automated feedback steps. |
+| **Unsloth (Optimizer)** | LoRA weight updates via Triton kernels | 2x-3x faster training and allows 4-bit/8-bit QLoRA on consumer hardware. |
+| **GRPO Strategy** | Group-relative advantage calculation | No "Critic" model needed; saves ~50% VRAM compared to traditional PPO. |
+
+
 #### Project GRPO Diagram
 using unsloth  and vLLM
 ![png](./z0101/demo_files/demo_3_0.png)<br>
 #### Training Progress
 The following gragh shows the training progress for 200 steps where reward increasing and it's variance decreasing, which shows the successful tuning!<br>
 ![png](./z0101/demo_files/demo_5_0.png)<br>
+
+---
+---
+
 ### NASA Mission Intelligence: Developing a RAG-Based Chat System
 __Project Outline:__
 1. **Data Ingestion:** Selected text files are partitioned into overlapping chunks, converted into embedding vectors using OpenAI’s embedding models, and stored in a local **ChromaDB** vector database.
@@ -53,6 +84,110 @@ __Project Outline:__
 5. **User Interface:** A **Streamlit** GUI has been developed to handle user queries, display responses, and provide real-time feedback on "reference-free" evaluation metrics.<br>
 #### Project RAG Diagram
 ![png](./z0102/demo_files/demo_3_0.png)<br>
+
+**Sample QA and Evaluation**
+```bash
+(zpyenv2) max@m221:test_component$ python test_evaluation_dataset.py --dataset ../test_dataset/evaluation_dataset_02_NQA.json --backend 1 --model 1 --n-docs 5
+...
+--------------------------------------------------------------------------------
+Q3-disaster-analysis: did chamber pressure decreased during mission, and why?
+A3-disaster-analysis:  As a result of these vibrations, the engine chamber pressure decreased to the level where the two low-level thrust sensors, the thrust- okay sensors, initiated center engine cut-off.
+--------------------------------------------------------------------------------
+
+🔎 Retrieving 5 documents...
+✅ Retrieved 5 documents:
+
+   [1] technical - as13_tec
+       Mission: apollo_13
+       Preview: han we've seen on previous flights, and it started at about 160 seconds into the...
+
+   [2] technical - as13_tec
+       Mission: apollo_13
+       Preview: suit pressure down there?
+
+053:34:53 CC
+We're reading 4.3, Fred.
+
+053:34:59 LMP
+...
+
+   [3] technical - as13_tec
+       Mission: apollo_13
+       Preview: ton.
+
+053:42:24 CC
+Apollo 13, Houston.
+
+053:42:30 CDR
+Go ahead, Houston.
+
+053:42...
+
+   [4] technical - as13_tec
+       Mission: apollo_13
+       Preview: si per hour between then and now, the Pressure should read about 710 psi. Stand ...
+
+   [5] technical - as13_tec
+       Mission: apollo_13
+       Preview: CC
+Okay. And one other thing we noticed. When you pressurized the RCS, we got an...
+
+🤖 Generating response (using gpt-4o-mini)...
+✅ Response generated:
+
+   Yes, the chamber pressure decreased during the mission. This decrease was a result of vibrations that started at about 160 seconds into the S-II burn, which caused the engine chamber pressure to decrease to a lower level [Document 1].
+
+📊 Evaluating response quality...
+✅ Evaluation scores:
+   faithfulness              1.0000
+   answer_relevancy          0.8894
+   bleu_score                0.0181
+   rouge_score               0.3143
+   non_llm_context_precision_with_reference 1.0000
+
+```
+**Evalation Results Explained By Gemini**
+
+These metrics are part of the **RAG (Retrieval-Augmented Generation)** evaluation framework, likely using a tool like **Ragas** or **DeepEval**. They measure different "health" indicators of your AI system.
+
+Here is a breakdown of what your specific scores mean:
+
+### 1. Faithfulness (1.0000)
+
+* **What it is:** Measures if the answer is derived *only* from the retrieved context. It checks for "hallucinations."
+* **Your Score (Perfect):** A 1.0 means your model stayed completely 180° true to the provided data. Every claim made in the response can be found in the source documents you gave it.
+
+### 2. Answer Relevancy (0.8894)
+
+* **What it is:** Measures how well the answer actually addresses the user's question. It ignores the context and just looks at the **Question vs. Answer**.
+* **Your Score (Good):** A 0.88 suggests the answer is very helpful and stays on topic, though there might be slight "fluff" or minor parts of the question that weren't fully addressed.
+
+### 3. BLEU Score (0.0181)
+
+* **What it is:** A traditional NLP metric that counts **exact word matches** between your model's answer and a "ground truth" (human) reference.
+* **Your Score (Very Low):** Don't panic! A low BLEU score is common in LLMs. It means your AI didn't use the *exact same words* as the human reference. Because LLMs paraphrase, BLEU is often a poor measure of actual quality for chat-style answers.
+
+### 4. ROUGE Score (0.3143)
+
+* **What it is:** Similar to BLEU, but focuses on **recall**—how much of the human reference was captured by the AI.
+* **Your Score (Average):** 0.31 means the AI captured about 31% of the overlapping phrases from the reference. This is better than your BLEU score, suggesting the "essence" of the answer is there, even if the wording is different.
+
+### 5. Non-LLM Context Precision with Reference (1.0000)
+
+* **What it is:** This evaluates your **Retriever**. It checks if the "correct" documents (the ones that contain the answer) were ranked at the very top of the results.
+* **Your Score (Perfect):** A 1.0 indicates that your search engine/vector database is working perfectly—it found the exact right information and put it at the top of the list for the model to read.
+
+---
+
+### Summary of your Results:
+
+* **The Good:** Your retrieval system is perfect (**Context Precision**), and your model is not lying or hallucinating (**Faithfulness**).
+* **The Neutral:** Your **BLEU/ROUGE** scores are low, but that usually just means your AI is writing in its own style rather than copying the reference answer word-for-word.
+* **The Takeaway:** This is a very "safe" and "accurate" RAG pipeline.
+
+---
+---
+
 ### OmniTrainer: Multimodal Customer Service Trainer
 In the context of multimodal Large Language Models (LLMs) and customer service, **OmniTrainer** refers to a framework or platform designed to train "omni-modal" AI agents. These agents are trained to process and respond to multiple forms of data—text, voice, images, and video—simultaneously, rather than in silos.<br>
 While the term is sometimes used for physical rehabilitation equipment, in the AI space, it represents the shift toward **holistic, cross-modal training** for support agents.
@@ -63,6 +198,9 @@ An OmniTrainer system typically utilizes three key modules to build a customer s
 2. **Omni-modal Reasoning:** The model doesn't just convert audio to text to understand it; it learns to "reason" across modalities. For example, it can listen to the *tone* of a customer's voice while looking at a *screenshot* of an error they sent to determine the urgency of the issue.
 3. **Cross-Modal Generation:** The trainer teaches the AI to respond in the most helpful format. If a customer asks, "How do I fix this part?" the agent might respond with a text explanation accompanied by a generated image or a specific clip from a training video.
 <br>
+
+#### project Block Diagram
+
 ![png](./z0103/demo_files/demo_3_0.png)<br>
 
 #### Front-End: Gradio
@@ -80,6 +218,10 @@ An OmniTrainer system typically utilizes three key modules to build a customer s
 #### Analytics
 ![png](./z0103/demo_files/demo_12_0.png)<br>
 
+---
+---
+---
+
 ## AI Programming with Python
 __Course Skills__:<br>
 - __Beginner Python PCEP™ Certification Prep:__ Python functions | Python methods | Text processing in Python | Functional Python | Boolean expressions | Python
@@ -93,6 +235,10 @@ learning | Transfer learning | Training neural networks | Neural network basics 
 Perceptron | Neural network mechanics | Backpropagation | PyTorch<br>
 - __Programming Transformers with PyTorch:__ Generative AI Awareness | Text generation | Attention mechanisms | GPT | Hugging Face | Transformer neural networks
 | Foundation Model Concepts | Word embeddings | PyTorch | Natural language processing | NLP transformers<br>
+
+---
+---
+
 ### CNN Image Classifiers Comparison
 Basic skill to use inference function to classify images (dog breeds) with different architecture (VGG16, ResNet18, and AlexNet)<br>
 Sample elapsed time for classification of 40 images:
@@ -102,8 +248,11 @@ Sample elapsed time for classification of 40 images:
 
 ![png](./z0201/demo_files/demo_3_0.png)<br>
 
+---
+---
+
 ### Deep Learning-Based Botanical Classification via Transfer Learning
-**Technical Summary:** This project implements an automated image classifier designed to categorize `102` distinct flower species. Utilizing a transfer learning methodology, the system leverages a pre-trained deep convolutional neural network (CNN) within the __PyTorch__ framework. By freezing the feature extraction layers and fine-tuning the fully connected classifier head, the model efficiently adapts high-level visual features to the specific nuances of botanical taxonomy, ensuring high accuracy with optimized computational overhead.
+**Technical Summary:** This project implements an automated image classifier designed to categorize `102` distinct flower species (using `6552` training image). Utilizing a transfer learning methodology, the system leverages a pre-trained deep convolutional neural network (CNN) within the __PyTorch__ framework. By freezing the feature extraction layers and fine-tuning the fully connected classifier head, the model efficiently adapts high-level visual features to the specific nuances of botanical taxonomy, ensuring high accuracy with optimized computational overhead.
 
 #### Command Line Training Script
 ```console
@@ -245,6 +394,10 @@ Saved checkpoint in: out/checkpoint_efficientnet_b0.pth
 
 ![png](./z0202/demo_files/demo_3_1.png)<br>
 
+---
+---
+---
+
 ## ML with Pytorch
 __Course Skills__:<br>
 - __Supervised Learning:__ Naive bayes classifiers | Model evaluation | Support vector machines | Decision trees | Convolutional kernels
@@ -257,8 +410,8 @@ prevention | Deep learning fluency | PyTorch<br>
 segmentation | Cluster models | Principal component analysis | Independent component analysis | Dbscan<br>
 
 ### Finding Donors Project (Supervised)
-The goal of this project is to use `scikit-learn` tools to find potential donors for charity based on census data, while the binary target (income) has an unbalanced distribution.
-`Adaboost` selected for training and hyperparameter optimization, and considering unbalanced target, the `F0.5-Score` used as metric, after some round of course tuning, the following plot shows the final fine tuning of 3 selected hyperparameters
+The goal of this project is to use `scikit-learn` tools to find potential donors for charity based on census data, while the binary target (income) has an unbalanced distribution (25% vs 75%).
+`Adaboost` selected for training and hyperparameter optimization, and considering unbalanced target, the `F0.5-Score` used as metric (with $\beta<1$ more emphasis on precison than recall), after some round of course tuning, the following plot shows the final fine tuning of 3 selected hyperparameters
 
 ![png](./z0302/demo_files/demo_2_0.png)
 
@@ -281,6 +434,8 @@ The goal of this project is to use `scikit-learn` tools to find potential donors
   - __The rule of diminishing returns in feature selection__ states that
 adding more features to a machine learning model initially increases performance, but eventually yields smaller, marginal gains. Beyond an optimal point, additional features may lead to higher computational costs and lower performance, often referred to as negative returns
 
+---
+---
 
 ### Create Your Own Image Classifier (Deep Learning)
 The goal for this project is to create an image classifier for [CIFAR10](https://www.cs.toronto.edu/~kriz/cifar.html) images, which are 32x32 images!
@@ -329,7 +484,8 @@ Note: on HuggingFace free tire space, model will stop/sleep after a while; when 
 ![image.png](./z0301/demo_files/e5759249-7099-469b-8dd0-5bd6c99e3c27.png)
 
 
-
+---
+---
 
 ### Identify Customer Segments (Unsupervised)
 **Goal:** Identify the core customer base for a German mail-order company by applying unsupervised learning to demographic data. By segmenting the general population and comparing it against the existing customer base, we can pinpoint which demographics are most likely to respond to marketing efforts.
@@ -402,6 +558,11 @@ __Missing Not at Random (MNAR)__
 - __Underrepresented Clusters (The "Cold" Segments)__ (Cluster 3 and 4, and 10)
 
 ![png](./z0303/demo_files/demo_131_0.png)
+
+
+---
+---
+---
 
 ## Agentic AI
 __Course Skills__<br>
@@ -513,6 +674,8 @@ Testing across various inventory coverage levels revealed a direct correlation b
 ![png](./z0404/demo_files/demo_5_0.png)
 
 ---
+---
+---
 
 ##  Deep Learning with Pytorch
 __Course Skills__<br>
@@ -549,7 +712,6 @@ Given the dataset size—approximately **5,000 images across 50 classes**—trai
 * **Model A (Simple):** Backbone uses $N$ single-Conv2d layers; Head uses a 2-layer Linear network (following a Flatten layer).
 * **Model B (Complex):** Backbone uses $N$ double-Conv2d (back-to-back) blocks; Head uses a 2-layer Linear network (following Global Average Pooling).
 * **Model C (Hybrid):** Backbone uses $N$ single-Conv2d layers; Head uses a 2-layer Linear network (following Global Average Pooling).
-
 
 
 ---
@@ -591,6 +753,7 @@ The following graphs illustrate the training dynamics for these models:
 ### Sample Run
 ![png](./z0502/demo_files/demo_10_0.png)
 
+---
 ---
 
 ### Multilingual Sentiment Analysis
