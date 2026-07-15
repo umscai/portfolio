@@ -22,6 +22,29 @@
   - [Landmark Classification](#landmark-classification) [[GitHub-z0502]](https://github.com/umscai/z0502)
   - [Multilingual Sentiment Analysis](#multilingual-sentiment-analysis) [[GitHub-z0503]](https://github.com/umscai/z0503)
   - [Face Generation](#face-generation) [[GitHub-z0504]](https://github.com/umscai/z0504)
+* [Agentic AI Engineer with LangChain and LangGraph](#agentic-ai-engineer-with-langchain-and-langgraph)
+  - [Report-Building Agent](#report-building-agent) [[GitHub-z0601]](https://github.com/umscai/z0601)
+  - [Energy Advisor](#energy-advisor) [[GitHub-z0602]](https://github.com/umscai/z0602)
+  - [Building Agents Autonomous Knowledge Agent](#building-agents-autonomous-knowledge-agent) [[GitHub-z0603]](https://github.com/umscai/z0603)
+  - [PriceScout: Agentic Analyst](#pricescout-agentic-analyst) [[GitHub-z0604]](https://github.com/umscai/z0604)
+* [Data Engineer wirh AWS](#data-engineer-wirh-aws)
+  - [Data Modeling with Cassandra](#data-modeling-with-cassandra) [[GitHub-z0701]](https://github.com/umscai/z0701)
+  - [Cloud Data Warehouses](#cloud-data-warehouses) [[GitHub-z0702]](https://github.com/umscai/z0702)
+  - [STEDI Human Balance Analytics](#stedi-human-balance-analytics) [[GitHub-z0703]](https://github.com/umscai/z0703)
+  - [Data Pipelines with Airflow](#data-pipelines-with-airflow) [[GitHub-z0704]](https://github.com/umscai/z0704)
+* [Data Analyst](#data-analyst)
+  - [Investigate a Dataset](#investigate-a-dataset) [[GitHub-z0801]](https://github.com/umscai/z0801)
+  - [Real World Data Wrangling with Python](#real-world-data-wrangling-with-python) [[GitHub-z0802]](https://github.com/umscai/z0802)
+  - [Communicate Data Findings](#communicate-data-findings) [[GitHub-z0803]](https://github.com/umscai/z0803)
+* [Statistics for Data Analysis](#statistics-for-data-analysis)
+  - [Describe Health and Sleep Quality Data](#describe-health-and-sleep-quality-data) [[GitHub-z0804]](https://github.com/umscai/z0804)
+  - [Calculate Basketball Scoring Probabilities](#calculate-basketball-scoring-probabilities) [[GitHub-z0805]](https://github.com/umscai/z0805)
+  - [Analyze A/B Test Results](#analyze-ab-test-results) [[GitHub-z0806]](https://github.com/umscai/z0806)
+  - [Model Salary Data with Linear Regression](#model-salary-data-with-linear-regression) [[GitHub-z0807]](https://github.com/umscai/z0807)
+* [Ethics in AI for AI Masters Program](#ethics-in-ai-for-ai-masters-program)
+  - [AI Ethics for Personalized Budget Prediction](#ai-ethics-for-personalized-budget-prediction) [[GitHub-z0901]](https://github.com/umscai/z0901)
+
+
 
 
 ## Generative AI
@@ -860,3 +883,377 @@ __Sample T-SNE plot__
 ![png](./z0504/demo_files/demo_7_0.png)
 
 
+## Agentic AI Engineer with LangChain and LangGraph
+__Course Skills__<br>
+- __LangChain Agentic AI Fundamentals__: Agentic Workflows | Implementing LLM Structured Outputs | AI Agents | Implementing State Management for AI Agents | Agent Tool Use | Implementing Agentic  Workflows | AI Agents | LLM Structured Outputs | LangChain Expression Language | Implementing Agent Tool Use | Agent Memory Design | Basic LangChain | State Management for AI Agents | Implementing Agent Memory
+- __Building AI Agents with LangGraph__: Implementing Human-in-the-Loop Agents | Implementing Single-agent RAG | Single-Agent Retrieval Augmented Generation | Implementing API Integration for Agents | Implementing AI Agent Evaluation | Implementing Agent Observability | API Integration for Agents | AI Agent Observability | Implementing Database Interaction for AI Agents | Graphql | Evaluating AI Agents | Database Interaction for AI Agents
+- __Advanced Agentic AI Techniques__: Multi-Agent Systems | Multi-Agent Implementation | Implementing Multi-Agent Orchestration | Multi-Agent Architecture in Python | Long-term Memory Management for AI Agents | Implementing Multi-Agent Architectures | Multi-Agent Agent Orchestration Concepts | Implementing Agent Orchestration | Multi-Agent Routing Concepts | Multi-Agent System
+Design | Implementing Multi-Agent Routing | Applying Multi-Agent Architecture Design | Creating Multi-Agent System Designs | Implementing Long-term Memory Management for AI Agents | Multi-Agent State Management Concepts
+
+### Report-Building Agent
+### Project Summary: Multi-Agent AI Document Assistant
+
+Built a sophisticated, context-aware document processing system using **LangChain** and **LangGraph** to automate complex data extraction and analysis from financial and healthcare documents.
+
+#### Key Deliverables & Architecture
+
+The system utilizes a **multi-agent architecture** orchestrated by LangGraph to dynamically route user requests based on intent classification. It features three specialized agents:
+
+* **Q&A Agent:** Retrieves document context and answers specific queries with precise source citations.
+* **Summarization Agent:** Extracts key insights and generates comprehensive summaries of lengthy files.
+* **Calculation Agent:** Extracts numerical data from documents to perform complex mathematical operations.
+
+#### Core Capabilities
+
+* **Intelligent Intent Routing:** Automatically classifies user requests to deploy the optimal specialized agent.
+* **State Management:** Maintains seamless conversational context across multi-turn interactions for a natural user experience.
+* **NO RAG:** tested on limited structured documents, using python script for search and retrieval
+
+__Agentic Gragh__
+
+![png](./z0601/demo_files/demo_3_0.png)
+
+### Energy Advisor
+### Project Summary: EcoHome Energy Advisor
+
+Designed and built EcoHome Energy Advisor, an AI-powered smart-home energy optimization agent engineered to help homeowners reduce their utility bills and carbon footprint through intelligent, data-driven recommendations.
+### Key Features & Capabilities
+The intelligent agent orchestrates data from multiple sources to deliver real-time, actionable insights for solar panels, electric vehicles (EVs), HVAC systems, and smart appliances:
+- Multi-Source Data Integration: Synthesizes weather forecasts (to predict solar generation) and dynamic time-of-use (TOU) utility pricing.
+- Retrieval-Augmented Generation (RAG): Connects to an energy-saving knowledge base to deliver context-aware tips and industry best practices.
+- Historical Analysis & Forecasting: Analyzes past household energy usage patterns to personalize optimization schedules.
+- Cost & ROI Calculations: Executes precise mathematical estimations to provide users with clear savings projections and payback periods.
+
+### System Performance & Evaluation
+The agent was rigorously evaluated and optimized against key performance metrics:
+- Mathematical Accuracy: Ensuring error-free financial and energy calculations.
+- Actionable Completeness: Delivering highly relevant, comprehensive advice explaining why and when to shift device usage.
+- Precise Tool Orchestration: Demonstrating seamless tool selection between weather APIs, database querying, and RAG pipelines.
+
+![png](./z0602/demo_files/demo_4_0.png)
+
+![png](./z0602/demo_files/demo_5_0.png)
+
+![png](./z0602/demo_files/demo_6_0.png)
+
+![png](./z0602/demo_files/demo_7_0.png)
+
+![png](./z0602/demo_files/demo_8_0.png)
+
+### Building Agents Autonomous Knowledge Agent
+Built an intelligent, tiered customer support system (for a cultural experience platform) that manages user queries via a multi-agent workflow. The system integrates external databases, a local vector store, SQLite-based long-term/short-term memory, custom logging, and robust unit testing.
+
+### **Project Architecture Summary**
+
+* **Database & Knowledge Base:** Integrated SQL databases with a Chroma Vector DB. Embedded 29 highly focused support articles using `text-embedding-3-small`. Kept articles as **single vectors** to maintain full semantic integrity.
+* **Tiered Multi-Agent Workflow:**
+* **Classifier:** Determines urgency, sentiment, and routes the ticket.
+* **L1 (RAG):** Addresses FAQs using the Vector DB.
+* **L2 (Diagnostic):** KB + Read-Only DB access for account/booking lookups.
+* **L3 (Transactional):** KB + Read/Write DB access to execute modifications and cancellations.
+* **Supervisor:** Validates responses, provides feedback, or triggers **Human Escalation**.
+* **Logging & Testing:** Features a machine-readable JSONL logger with log-rotation. Includes 44 `pytest` unit tests, safely isolating real-LLM integration tests behind a `--run-llm` flag.
+### Memory Configuration
+* **Short-Term Memory (STM):** Implemented via LangGraph's `SqliteSaver` checkpointer. It stores graph states directly in a local SQLite file to allow for thread-by-thread offline analysis and token usage statistics.
+* **Long-Term Memory (LTM):** Persists raw interaction histories (user queries, sentiment, and agent responses) in a lightweight SQLite table. On new runs, it pulls the **3 most recent interactions** as raw context, completely bypassing secondary LLM summarization to optimize API costs.
+
+![png](./z0603/demo_files/demo_4_0.png)
+
+![png](./z0603/demo_files/demo_5_0.png)
+
+![png](./z0603/demo_files/demo_6_0.png)
+
+![png](./z0603/demo_files/demo_7_0.png)
+
+
+### PriceScout: Agentic Analyst
+Develop an Anthropic-powered chatbot that automatically researches and compares the cost of serving various LLMs by scraping major inference-serving pricing pages (e.g. Cloudrift, DeepInfra, Fireworks AI, and Groq)
+
+
+#### Core Technologies
+
+* **AI Orchestration:** Anthropic LLM (Chatbot)
+* **Integration Framework:** **Model Context Protocol (MCP)** Server to act as the bridge between the LLM and our local system.
+* **Web Scraping:** **Firecrawl API** (called by the MCP server to extract clean markdown/structured data from pricing tables).
+* **Data Persistence:** **SQLite Database** to store the scraped pricing records for structured query analysis.
+
+
+#### System Architecture & Workflow
+
+1. **Request:** The user asks the LLM chatbot about pricing details (e.g., *"Which provider is cheapest for Llama 3?"*).
+2. **Execution (MCP):** The LLM calls the custom **MCP Server** tools to scrape the target websites.
+3. **Scraping (Firecrawl):** The MCP server leverages the **Firecrawl API** to crawl the target URLs and bypass basic scraping blocks.
+4. **Storage:** The scraped pricing data is parsed and stored in a **SQLite database** for historical reference and structured query retrieval.
+5. **Response:** The LLM retrieves the stored data from SQLite and provides a clear cost-comparison analysis to the user.
+
+
+---
+
+
+## Data Engineer wirh AWS
+__Course Skills__<br>
+- __Data Modeling__: Cassandradb | PostgreSQL | Database normalization | Denormalized data schemas | Data modeling basics | Database fundamentals | Star schemas
+- __Cloud Data Warehouses__: Data extraction | Infrastructure as code | Olap cubes | Table design | Cloud computing fluency | ETL | Database fundamentals | Data warehouse architecture | AWS storage services | Table partitioning | Online transaction processing | AWS data warehouse | Redshift | Amazon s3
+- __Spark and Data Lakes__:
+AWS data lakes | ELT | Big data fluency | Data wrangling | Amazon s3 | Amazon Athena | Data Lakehouse Architecture | Data transformation | Apache Spark | Data format fundamentals | AWS glue | Data lakes
+- __Automate Data Pipelines__: Data pipeline dags | Data pipeline partitioning | Amazon s3 | Data pipeline maintenance | Redshift | Data pipeline creation | Apache Airflow | Data lineage
+
+### Data Modeling with Cassandra
+
+#### Project Overview: Query-Driven Cassandra Modeling
+
+This project implements an ETL and data-modeling pipeline designed to process raw music app event logs and load them into **Apache Cassandra**.
+
+Because Cassandra is a NoSQL database that does not support relational joins, the schema design is strictly **query-driven**—adhering to the "one table per query" methodology. To maximize read performance and ensure sub-millisecond latency, distinct tables were engineered for each specific query pattern by strategically structuring **Partition Keys** (to distribute data across the cluster) and **Clustering Keys** (to control on-disk sorting).
+
+
+
+### Cloud Data Warehouses
+#### Project Summary: Sparkify AWS Redshift Data Warehouse
+
+This project successfully transitions Sparkify’s music streaming data from siloed, unstructured JSON logs stored in **Amazon S3** into a centralized, high-performance cloud data warehouse on **Amazon Redshift**. By converting raw user behavior and song metadata into a structured SQL database, the project eliminates Sparkify's analytical bottlenecks—enabling sub-second query speeds and democratic data access for business intelligence and strategic decision-making.
+
+
+#### Technical Architecture & Design
+
+##### 1. Database Schema
+
+We implemented an **optimized Star Schema** designed to streamline analytical queries and maximize Redshift’s columnar storage performance:
+
+* **Fact Table (`songplays`):** Records individual user song plays, acting as the central hub of business metrics.
+* **Dimension Tables (`users`, `songs`, `artists`, `time`):** Store demographic, catalog, and granular temporal data.
+* **Performance Enhancements:** Utilized `DISTSTYLE ALL` to broadcast small dimension tables across all compute nodes (eliminating network shuffle overhead) and configured target `SORTKEY` parameters to physically order disk data for rapid time-series queries.
+
+##### 2. ETL Pipeline Strategy
+
+The ETL pipeline features a secure, high-efficiency two-stage architecture:
+
+1. **Extraction (S3 $\rightarrow$ Staging):** Uses the massively parallelized AWS **`COPY` command** to bulk-load raw S3 JSON logs into flat staging tables (`staging_events` and `staging_songs`).
+2. **Transformation & Loading (Staging $\rightarrow$ Star Schema):** Cleanses data, handles duplicates (`DISTINCT`), converts raw millisecond epochs into standard SQL timestamps, and filters out non-music events (retaining only `page = 'NextSong'`) directly inside Redshift.
+
+
+
+### STEDI Human Balance Analytics
+#### 🎯 Executive Summary
+
+The **STEDI Human Balance Analytics** project establishes a robust **Data Lakehouse** on AWS to process, clean, and prepare IoT sensor data for machine learning. By combining physical step trainer data with mobile accelerometer metrics, the platform builds a privacy-compliant dataset designed to train an AI balance-tracking model.
+
+---
+
+#### 🏗️ Core Architecture (The Three-Tier Pipeline)
+
+The project processes data through a classic **Medallion (Three-Zone) Architecture** built on **Amazon S3** and orchestrated by **AWS Glue**:
+
+* **Landing Zone:** Stores raw, unmodified JSON logs from the IoT step trainer and mobile app, alongside customer profile metadata.
+* **Trusted Zone:** Uses PySpark jobs to filter out data from users who have *not* consented to research, ensuring strict privacy compliance.
+* **Curated Zone:** Joins the trusted step trainer and accelerometer datasets together on matching timestamps, producing highly optimized, analytical data ready for machine learning.
+
+---
+
+#### 🛠️ Technology Stack
+
+* **Data Lake Platform:** Amazon S3
+* **ETL & Processing:** AWS Glue Studio (PySpark / Spark SQL)
+* **Querying & Validation:** Amazon Athena & AWS Glue Data Catalog
+
+---
+
+#### 🔄 Execution Workflow
+
+Data is processed sequentially through five specialized Glue ETL jobs to transition it from raw ingestion to the final analytical product:
+
+```mermaid
+graph LR
+    L[Landing Zone] -->|Glue Job: Consent Filter| T[Trusted Zone]
+    T -->|Glue Job: Time-Sync Joins| C[Curated Zone]
+
+```
+
+1. **Filter & Ingest:** Consented customer and accelerometer data are pushed to **Trusted**.
+2. **Verify & Align:** Step trainer data is aligned with trusted customer profiles.
+3. **Synthesize:** Time-series logs from both devices are joined to output the final **Curated** datasets for ML training.
+
+
+
+
+### Data Pipelines with Airflow
+#### 🎯 Sparkify Data Pipelines with Apache Airflow Overview
+
+The Sparkify Data Pipelines project successfully automates and orchestrates an hourly ETL pipeline using Apache Airflow. The workflow ingests raw music streaming log and song data from AWS S3, stages it in AWS Redshift, transforms it into a dimensional star schema (optimized for analytics), and validates the results with rigorous data quality checks.
+#### 🏗️ Architecture & Component Design
+The project is built around modular, reusable components split into DAGs, custom operators, and helpers:
+- __Orchestration (DAGs)__:
+    - drop_create_tables_dag.py: Initializes the Redshift database schema.
+    - final_project.py: Manages the main hourly production pipeline.
+- __Custom Operators (Plugins)__:
+    - StageToRedshiftOperator: Bulk copies raw JSON data from S3 to Redshift staging tables.
+    - LoadFactOperator & LoadDimensionOperator: Executes dimensional transformations using SQL helper scripts.
+    - DataQualityOperator: Performs post-load data validation to catch issues before production use.
+
+#### 🚦 Testing & Deployment Phases
+To prove pipeline resilience, the workflow was validated across two critical testing environments:
+- __Historical Backfill Mode (Daily)__:
+   - Stress-tested the system historically across a full month of data (November 2018) using a daily interval.
+- __Production Live Mode (Hourly)__:
+    - Configured for standard operations running on an hourly schedule with catchup=False.
+    - Successfully processed mock real-time 2026 S3 log ingestion over a sequential multi-hour validation window.
+
+
+
+![png](./z0704/demo_files/demo_4_0.png)
+
+
+## Data Analyst
+__Course Skills__<br>
+- __Introduction to Data Analysis with Pandas and NumPy__: Pandas | Basic data visualizations | Exploratory data analysis | Jupyter notebooks | Data storytelling | Data analysis
+process | NumPy | Data manipulation
+- __Advanced Data Wrangling__: Data cleaning | Data storage | Data Tidiness Assessment | Data gathering | Data wrangling | Pandas | Data quality assessment | File i/o
+- __Data Visualization with Matplotlib and Seaborn__: Latent variables | Data fluency | Exploratory data analysis | Professional presentations | Data limitations and biases |
+Data storytelling | Jupyter notebooks | Quantitative data visualization | Data visualization design
+
+
+### Investigate a Dataset
+#### Investigating the TMDb Movie Dataset Overview
+
+This project explores an altered version of The Movie Database (TMDb) dataset containing approximately 10,866 movies spanning several decades (1960–2015). The analysis utilizes Python,Pandas, NumPy, Matplotlib, and Seaborn to process, clean, and analyze key drivers behind film popularity, financial returns, and structural changes over time.
+
+#### 1. Data Wrangling & Cleaning
+
+Before diving into Exploratory Data Analysis (EDA), extensive cleaning was performed to ensure statistical integrity: Feature Dropping, Inflation Normalization, Handling Implicit Nulls, Outlier & Boundary Management, Runtime Bounds, Duplicate Elimination
+
+#### 2. Key Insights from Exploratory Data Analysis (EDA)
+Ansering 5 selected questions
+- Q1: Genre Trends & Popularity Cycles
+- Q2. Properties of High-Revenue Movies
+- Q3. Creator Financial Efficiency (ROI)
+- Q4. Movie Runtime & Popularity Dynamics
+- Q5: Lucrative Release Windows
+
+### Real World Data Wrangling with Python
+### 1. Project Overview & Objective
+
+This project focuses on the foundational steps of the data science lifecycle: **gathering, assessing, and cleaning/preparing** real-world movie datasets for analysis.
+
+The core objective is to combine and clean **The Movie Dataset (Kaggle)** and the **Netflix Movie Titles Dataset** to compare movies available on Netflix against those that are not. By analyzing variables such as budget, revenue, and popularity, the final analysis aims to uncover whether Netflix's library leans toward high-budget blockbusters or niche, critically acclaimed films.
+
+---
+
+### 2. Data Gathering
+
+Two distinct datasets were acquired using different ingestion methods:
+
+- Dataset 1: Kaggle Movies Metadata (Programmatically downloaded using the `KaggleApi`)
+- Dataset 2: Netflix Movie Titles (Manually downloaded)
+
+### 3. Data Assessment & Identified Quality Issues
+
+An initial visual and programmatic profile of the Kaggle dataset revealed significant structural and quality issues that must be resolved before analysis:
+- Shifted/Malformed Rows
+- Zeros Masking Nulls on numerical data
+- Missing Structural Fields (high volume)
+- Incorrect data-type (e.g string instead of  numerical  or timestamp)
+- Duplicate rows
+- Outliers
+
+### 4. Proposed Data Cleaning Action Plan
+
+To prepare this data for a reliable comparative analysis, the following cleaning pipeline is recommended:
+
+1. **Drop Corrupted Rows:**
+2. **Handle Types & Formats:**
+3. **Convert Masked Zeros:** Replace `0` with `NaN` so they do not skew statistical metrics (like average budget or median revenue).
+4. **Deduplicate:** Remove duplicate records.
+5. **Filter Content Types:** Filter out extreme runtime outliers.
+
+Finally remove unnecessary variables and combine datasets to answer research question
+
+---
+
+### Communicate Data Findings
+The project investigates **when** and **where** bike-sharing demand peaks in the San Francisco Bay Area. It is divided into two phases:
+
+1. **Exploratory Analysis:** Cleaning the data, engineering spatial/temporal features, and diving deep into variables using univariate, bivariate, and multivariate visualizations.
+2. **Explanatory Presentation:** Distilling those findings into a polished slide-deck format to provide actionable, data-driven recommendations for network optimization.
+
+---
+
+### Data Wrangling & Engineering
+
+The raw dataset contained **$183{,}412$ records** with $16$ features. To focus strictly on spatiotemporal behavior, the following cleaning steps were executed:
+
+* **Demographic & Irrelevant Column Removal:** Dropped `member_birth_year`, `member_gender`, `bike_id`, `user_type`, and `bike_share_for_all_trip`.
+* **Handling Missing Data:** Removed $197$ rows ($0.11\%$) with missing station IDs that could not be mapped to coordinates.
+* **Feature Engineering:** * Extracted `start_hour` and `day_of_week` from timestamps.
+* Converted trip lengths from seconds to minutes (`duration_min`).
+* Calculated straight-line displacement using the **Haversine formula** (`distance`).
+
+
+* **Outlier Mitigation:** Dropped invalid duration outliers $> 120$ minutes (retaining $99.61\%$ of the data) and removed a single $70\text{ km}$ distance anomaly.
+* **Geographical Clustering:** Identified that stations naturally cluster into **three distinct geographic zones** (Clusters A, B, and C), with virtually zero inter-cluster trips ($0.0038\%$).
+
+---
+
+### Key Findings
+
+### 1. Temporal Patterns: The Commuter Effect
+
+* **Daily Peaks:** Bike usage shows a classic **bimodal (two-peaked) distribution** on weekdays, peaking sharply during rush hours at **$8\text{ : }00\text{ AM}$** and **$5\text{ : }00\text{ PM}$**.
+* **Weekly Trends:** Demand drops drastically on weekends.
+* **User Behavior:** Weekday trips are shorter and highly predictable (lower variance), representing rigid work commutes. Weekend trips have significantly higher durations and variances, reflecting leisurely, recreational use.
+
+### 2. Spatial Patterns & Route Symmetry
+
+* The top routes are highly bidirectional and symmetric. For example, the top corridor (**19th Street BART Station $\leftrightarrow$ Grand Ave at Perkins St**) splits almost evenly: $52\%$ of trips run in one direction, and $48\%$ run in the reverse direction.
+
+### 3. The Resource Imbalance (Cluster Analysis)
+
+The core finding of this project lies in the massive disparity in how bike resources are utilized across the three geographic clusters:
+
+| Cluster | Station Share (%) | Trip Share (%) | Resource Utilization Status |
+| --- | --- | --- | --- |
+| **Cluster A** | $47.42\%$ | $72.95\%$ | **Exceptionally High:** Heavy demand, potential capacity shortages, and immediate rebalancing needs. |
+| **Cluster C** | $38.60\%$ | $22.64\%$ | **Moderate to Low:** Stable but underperforming relative to its physical footprint. |
+| **Cluster B** | $13.98\%$ | $4.41\%$ | **Severely Low:** Highly underutilized. Stations may be poorly placed, highly seasonal, or limited to minor local trips. |
+
+---
+
+### Explanatory Conclusion & Business Recommendations
+
+The stark mismatch between station availability and actual trip demand suggests the bike-sharing network is highly inefficient in its current layout.
+
+> **Actionable Recommendation:** To maximize network efficiency, operational costs, and rider satisfaction, the system operators should **reallocate resources**—either by downsizing physical stations in the underperforming **Cluster B** to expand capacity in the heavily strained, high-demand **Cluster A**, or by repositioning Cluster B's stations to higher-traffic commuter corridors.
+
+
+---
+
+## Statistics for Data Analysis
+__Course Skills__<br>
+- __Descriptive Statistics__: Basic descriptive statistics | Outlier analysis
+- __Probability__: Conditional probability | Bayes' theorem | Probability distribution | Basic probability
+- __Hypothesis Testing__: Normal distribution | A/B testing | Experiment design | Statistical sampling | Pandas | Inferential statistics | Interpreting test results
+- __Linear and Logistic Regression__: Statistical modeling fundamentals | Logistic regression | Linear regression | Linear functions
+
+### Describe Health and Sleep Quality Data
+proj
+
+
+### Calculate Basketball Scoring Probabilities
+
+proj
+
+### Analyze A/B Test Results
+
+proj
+
+
+### Model Salary Data with Linear Regression
+
+proj
+
+
+## Ethics in AI for AI Masters Program
+__Course Skills__<br>
+Accessible user experience design, Ethical AI, AI Governance Fundamentals, Model bias analysis, Explainable AI, AI Fairness, AI Transparency, Model bias mitigation, Ethical AI Awareness
+
+### AI Ethics for Personalized Budget Prediction
+proj
