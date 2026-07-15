@@ -1234,21 +1234,119 @@ __Course Skills__<br>
 - __Linear and Logistic Regression__: Statistical modeling fundamentals | Logistic regression | Linear regression | Linear functions
 
 ### Describe Health and Sleep Quality Data
-proj
+### Project Overview
+
+The primary goal of this project was to perform a comprehensive descriptive analysis on a dataset tracking health and sleep quality metrics. By calculating fundamental statistical measures and visualizing key variables, the project transformed raw data into an organized, easily digestible slide deck presentation designed to inform stakeholders about general wellness trends.
+
+1. Data Classification & Variable Identification
+2. Computing Measures of Center and Spread
+   - **Mean**, **Median**, and **Mode*
+   -  **Standard Deviation**, **Variance**, and the **Interquartile Range (IQR)**
+4. Distribution & Outlier Detection (Heart Rates)
+
+
+![png](./z0804/demo_files/demo_4_0.png)
 
 
 ### Calculate Basketball Scoring Probabilities
 
-proj
+### Steph Curry Basketball Scoring Probabilities
+This project applies fundamental probability concepts to analyze the shooting performance of NBA player Stephen Curry. Using historical shooting dataset statistics, the project models and evaluates scoring patterns under uncertainty.
+
+The analysis was delivered as a professional slide deck, calculating exact probabilities using **Binomial Distribution**, **Conditional Probability**, and **Bayes' Rule** to assess Curry's shooting consistency, streakiness, and game-time decision-making.
+
+1. Binomial Distribution Modeling
+2. Conditional Probability Analysis
+3. Bayes’ Rule Application
 
 ### Analyze A/B Test Results
 
-proj
+### 1. Project Overview
+
+This project focused on analyzing the results of an A/B test run by an e-commerce website. The primary objective was to determine whether a newly developed web page (treatment group) successfully increases the user conversion rate (the rate at which users decide to pay for the company’s product) compared to the old web page (control group).
+
+In addition to evaluating the primary page performance, the analysis explored the potential impact of confounding variables, specifically assessing whether the user's country of residence significantly influenced conversion behaviors.
+
+---
+
+### 2. Key Statistical Findings
+
+The experiment yielded highly decisive statistical metrics, summarized in the table below:
+
+| Metric | Control Group (Old Page) | Treatment Group (New Page) | Difference (Delta) |
+| --- | --- | --- | --- |
+| **Conversion Rate** | 10.53% | 15.53% | **+5.01%** |
+| **P-value** | — | — | **0.00%** (< 0.05) |
+| **Statistical Significance** | — | — | **Highly Significant** |
 
 
 ### Model Salary Data with Linear Regression
 
-proj
+### 1. Project Overview & Scenario
+The objective of this project was to construct a robust multiple linear regression model to investigate, quantify, and interpret how various employee profile characteristics (Age, Gender, Education Level, Job Title, and Years of Experience) relate to salaries.
+
+### 2. Part I: Descriptive Statistics & Data Preparation
+
+To ensure high code quality and statistical accuracy, a rigorous data cleaning and exploratory phase was conducted.
+
+### Key Data Interventions
+
+* **Missing Values:** Detected 12 missing values. Dropped 2 completely empty rows, leaving a clean dataset of 373 records.
+* **Duplicate Rows:** Retained 49 identical duplicate profiles, as matching demographic combinations (Age, Education, Experience, Salary) are statistically expected and do not indicate data corruption.
+* **Data Correction:** Identified an anomalous minimum salary entry of `$350`. Cross-referencing against matching profiles corrected this value to $35,000.
+* **Multicollinearity Mitigation:** Explored correlations and found a strong positive relationship between Age and Years of Experience (YoE). To prevent multicollinearity, **Age was dropped**, and **Years of Experience** was selected as the core numerical predictor.
+
+### Target Variable Distribution (Salary)
+
+* **Summary Metrics:** Mean = $`100,670.24` | Median = `$95,000.00`.
+* **Skewness:** `$0.416$` (moderately right-skewed).
+* **Characteristics:** The distribution shows peaks around `$50K`, `$100K`, and `$150K`, reflecting distinct job tiers.
+
+---
+
+### 3. Part II: Bivariate Exploratory Regression Analysis
+
+Before building the full model, we ran isolated Ordinary Least Squares (OLS) regressions to test individual relationships:
+
+| Feature Tested | Baseline | Key Insight | Statistical Significance ($\alpha = 0.05$) | $R^2$ Variance Explained |
+| --- | --- | --- | --- | --- |
+| **Gender** | Male | Males averaged `$7,035` more than females. | **Not Significant** ($p = 0.158$) | $0.5\%$ |
+| **Education** | Bachelor's | Master's graduates earned +`$54,890`; PhDs earned `+$82,930`. | **Highly Significant** ($p = 0.000$) | $46.3\%$ |
+| **Years of Experience** | Continuous | Salary increases by `$6,826` for every year of experience. | **Highly Significant** ($p = 0.000$) | $86.7\%$ |
+
+---
+
+### 4. Part III: Final Model Development & Feature Selection
+
+We engineered boolean flags for common job title keywords (`Director`, `Junior`, `Senior`, `Manager`, `Analyst`, `Engineer`) and dummy-encoded categorical variables.
+
+### Feature Pruning
+
+An initial full-feature model revealed that three variables had no statistically significant impact on predicting salary ($p > 0.05$): `is_junior`, `is_analyst`, and `is_engineer`.
+
+Removing these three features yielded a streamlined, highly predictive **Final OLS Model ($R^2 = 0.916$, Adjusted $R^2 = 0.914$)**. After applying final regression, several case-study including confidence interval performed.
+### Residual Analysis & Diagnostics
+
+* **Successes:** The model explains **`91.6%`** of salary variance. **`88.74%`** of residual errors fall within a $\pm \$20,000$ band, indicating robust predictive performance for average salaries.
+* **Limitations:** The error standard deviation is somewhat high ($\sigma \approx \$14K$), and the model produces some extreme outlier residuals (up to `$80K`) at upper-tier salary levels. This occurs because executive and high-end tech compensation scales non-linearly.
+* **Recommended Future Work:** 1. Apply a log-transformation ($\log(y)$) to the target variable `Salary` to stabilize high-end variance.
+2. Segment data into standard and executive brackets, utilizing separate linear models or a non-linear machine learning approach (e.g., Random Forests) for high-salary ranges.
+
+
+![png](./z0807/demo_files/demo_4_0.png)
+
+
+![png](./z0807/demo_files/demo_5_0.png)
+
+
+![png](./z0807/demo_files/demo_6_0.png)
+
+
+![png](./z0807/demo_files/demo_7_0.png)
+
+
+![png](./z0807/demo_files/demo_8_0.png)
+
 
 
 ## Ethics in AI for AI Masters Program
@@ -1256,4 +1354,4 @@ __Course Skills__<br>
 Accessible user experience design, Ethical AI, AI Governance Fundamentals, Model bias analysis, Explainable AI, AI Fairness, AI Transparency, Model bias mitigation, Ethical AI Awareness
 
 ### AI Ethics for Personalized Budget Prediction
-proj
+in-progress
