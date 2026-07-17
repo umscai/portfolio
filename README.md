@@ -1,4 +1,4 @@
-# M.Sc. in AI: Project-Portfolio (In Progtess)
+# M.Sc. in AI: Project-Portfolio (In Progress)
 
 ## Table of Contents
 * [Generative AI](#generative-ai)
