@@ -1354,4 +1354,47 @@ __Course Skills__<br>
 Accessible user experience design, Ethical AI, AI Governance Fundamentals, Model bias analysis, Explainable AI, AI Fairness, AI Transparency, Model bias mitigation, Ethical AI Awareness
 
 ### AI Ethics for Personalized Budget Prediction
-in-progress
+The goal of this project is to check AI fairness, and mitigate possible bias. Initially a company offers personalization, with an application that using features such as gender, age, and education level, to predict users' interests and the right type of recommendations. The creators of the app, would like to identify if users with bachelor's (B.Sc.) and master's (M.Sc.) degrees are a privileged group in terms of budget. In other words, do users with higher education credentials beyond high school (HS) have a budget >= $300 compared to users of the app who graduated from high school?
+
+The following steps performed to find the bias, and mitigate the bias:
+1. clean the data, and only keep relevant features: age, gender, education level (HS/B.Sc./M.Sc.), and recommended activity, and the budget as the target
+2. use binning to convert budget into two categories (<300 and >=300), and age which is right-skewed and has outliers in his distribution into 4 bins (8-24, 25-44, 45-65, 66-92).
+3. With all features being categorical, we use one-hot encoding on all of them
+4. Use GNB and Linear Regression to predict the budget, and find a threshold by optimizing balanced accuracy to classify the prediction into (<300 and >=300)
+5. use `ClassificationMetric` from `aif360.metrics` to find fairness/bias metrics SPD,DI,AOD,EDO, and TI
+
+| Metric | Complete Bias (Against Unprivileged) | Acceptable Fair Range | Perfect Fairness (Unbiased) | Complete Bias (Favoring Unprivileged) |
+| --- | --- | --- | --- | --- |
+| **Statistical Parity Difference (SPD)** | `-1.0` | `-0.10` to `+0.10` | **`0.0`** | `+1.0` |
+| **Disparate Impact (DI)** | `0.0` | `0.80` to `1.25` | **`1.0`** | `> 1.25` |
+| **Average Odds Difference (AOD)** | `-1.0` | `-0.10` to `+0.10` | **`0.0`** | `+1.0` |
+| **Equal Opportunity Difference (EOD)** | `-1.0` | `-0.10` to `+0.10` | **`0.0`** | `+1.0` |
+| **Theil Index (TI)** | `N/A (Higher implies worse inequality)` | `0.0` to `0.05` (Contextual) | **`0.0`**  (Perfect Equality)| `N/A (Always ≥0)` |
+
+6. Both models showed high accuracy but weak fairness metrics, and Linear model with a little edge on accuracy, and built-in feature importance selected for its interpretability for bias mitigation
+7. We use `Reweighing` as bias mitigation on training data before using same Liner Regression, which results in improving two of the fairness metrics (ADO and EDO) while losing a little on accuracy. We also use permutation importance, and LIME to check the interpretability of the model
+The results for mitigated model
+
+![png](./z0901/demo_files/demo_4_0.png)
+
+
+![png](./z0901/demo_files/demo_5_0.png)
+
+
+![png](./z0901/demo_files/demo_6_0.png)
+
+
+![png](./z0901/demo_files/demo_7_0.png)
+
+
+![png](./z0901/demo_files/demo_8_0.png)
+
+
+![png](./z0901/demo_files/demo_9_0.png)
+
+
+![png](./z0901/demo_files/demo_10_0.png)
+
+
+![png](./z0901/demo_files/demo_11_0.png)
+
